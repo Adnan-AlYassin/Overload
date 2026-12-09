@@ -1,6 +1,6 @@
 {
- "name": "Overload",
- "short_name": "Overload",
+ "name": "Aqwa",
+ "short_name": "Aqwa",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -18,5 +18,6 @@
    "type": "image/png",
    "purpose": "any maskable"
   }
- ]
+ ],
+ "lang": "en"
 }
