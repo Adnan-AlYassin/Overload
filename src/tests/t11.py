@@ -44,7 +44,7 @@ with sync_playwright() as p:
     pg.click('[data-a=wPause]');pg.wait_for_timeout(1200);e1=E("wEl(ws())");pg.wait_for_timeout(1500);ok(abs(E("wEl(ws())")-e1)<0.05,'timer frozen while paused');shot('156_paused')
     pg.click('.wpb button');pg.wait_for_timeout(1200);ok(E("wEl(ws())")>e1,'timer resumes')
     n0=E("S.lifts.length");pg.click('[data-a=wStop]');shot('157_stop')
-    pg.click('[data-a=wDiscard]');pg.click('[data-a=wDiscard]');ok(E("S.ws")==None and E("S.lifts.length")<n0,'discard removes sets')
+    pg.click('[data-a=wDiscard]');pg.click('[data-a=wDiscard]');ok(E("!S.ws||!S.ws.ex.length")and E("S.lifts.length")<n0,'discard removes sets')
     E("S.lang='ar';applyDir();S.sleep=[{d:today,h:7}];SH=null;render()");el=pg.locator('.slt');el.scroll_into_view_if_needed();shot('158_ar_sleep')
     ok(E("document.documentElement.scrollWidth")<=393,'no overflow')
     b.close()

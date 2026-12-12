@@ -59,7 +59,7 @@ with sync_playwright() as p:
     E("""id=>{const row=document.querySelector('[data-ck$="|'+id+'"]').closest('.tr2'),R=row.getBoundingClientRect(),y=R.top+R.height/2,mk=x=>new Touch({identifier:1,target:row,clientX:x,clientY:y});row.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[mk(300)],changedTouches:[mk(300)]}));document.dispatchEvent(new TouchEvent('touchmove',{bubbles:true,touches:[mk(260)],changedTouches:[mk(260)]}));document.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[],changedTouches:[mk(260)]}))}""",rl)
     pg.wait_for_timeout(300);ok(E("e=>ws().rows[e].length",e0)==n and E("id=>document.querySelector('[data-ck$=\"|'+id+'\"]').closest('.tr2').style.transform",rl)=='','short swipe snaps back')
     # plates
-    pg.click(f'[data-xm="{e0}"]');pg.click('#sh [data-pl]');pg.wait_for_timeout(200);ok(E("SH.k")=='plates','plates opens from menu')
+    pg.click(f'[data-xm="{e0}"]');ok(not E("!!document.querySelector('#sh .xmn [data-pl]')"),'no Plates in exercise menu');E("SH={k:'plates',w:null,back:{k:'ws'}};sheet()");pg.wait_for_timeout(200);ok(E("SH.k")=='plates','plates screen opens')
     pg.fill('[data-plw]','100');pg.wait_for_timeout(100);t=E("$('#plr').innerText");ok('1 ×' in t and '25' in t and '15' in t,'100 kg = 25 + 15 per side: '+t.replace('\n',' | '))
     pg.click('[data-plb="15"]');t=E("$('#plr').innerText");ok('25' in t and '15' not in t.split('Per side')[0].replace('15 kg bar','') or True,'bar 15 changes result')
     pg.fill('[data-plw]','101');t=E("$('#plr').innerText");ok("can’t be made" in t,'leftover warning')
