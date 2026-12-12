@@ -1,0 +1,34 @@
+/* ===== v7: welcome + setup ===== */
+.wel{min-height:calc(100vh - 40px);display:flex;flex-direction:column;padding:8px 4px 24px}
+.wlang{display:flex;justify-content:flex-end}.wlang .chip{padding:6px 12px;font-size:13px;margin:0 0 0 6px}
+.whero{text-align:center;margin:18px 0 8px}.wbell{width:min(320px,82vw);margin:0 auto}
+.wname{font:800 64px/1 "Big Shoulders Display","Arial Narrow",sans-serif;letter-spacing:.06em;margin-top:8px}
+.wtag{color:var(--mut);font-size:17px;line-height:1.45;margin:10px auto 0;max-width:320px;text-align:center}
+.wfeat{list-style:none;padding:0;margin:22px 0 18px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.wfeat li{padding:13px 18px;border-top:1px solid var(--line)}.wfeat li:first-child{border-top:0}.wfeat b{display:block;font:700 15px "DM Sans","IBM Plex Sans Arabic"}.wfeat span{color:var(--mut);font-size:14px}
+.wrest{display:block;text-align:center;margin-top:12px;padding:13px;border:1px solid #2c3038;border-radius:14px;font:600 15px "DM Sans","IBM Plex Sans Arabic";cursor:pointer}
+.wfine{text-align:center;color:var(--mut);font-size:12px;margin-top:14px}
+.ob2 h1{font-size:28px!important;margin:18px 0 6px}.obs{color:var(--mut);font-size:15px;line-height:1.45;margin:0 0 6px}
+.obt{display:flex;align-items:center;gap:12px}.obp{flex:1;display:flex;gap:6px}.obp i{flex:1;height:4px;border-radius:2px;background:var(--line)}.obp i.on{background:var(--red)}
+.ob2 label{display:block;margin:18px 0 8px;color:var(--mut);font-size:13px;font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg .chip{margin:0}
+.ob2 .opt{background:var(--card);border:1px solid var(--line);border-radius:16px}.ob2 .opt.on{border-color:var(--red);background:#22161a}
+.ob2 .go2{margin-top:24px}.bfill{margin-top:18vh}
+/* ===== Arabic / RTL ===== */
+body,.btn,.chip,.inp,button,input,textarea,select{font-family:"DM Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic","DM Sans",system-ui,sans-serif}
+[dir=rtl] h1,[dir=rtl] .xh2 b,[dir=rtl] .wk2 h3,[dir=rtl] .hd b,[dir=rtl] .smt,[dir=rtl] b{letter-spacing:0}
+[dir=rtl] .xn,[dir=rtl] .lr,[dir=rtl] button.card,[dir=rtl] .rec,[dir=rtl] .lst button,[dir=rtl] .opt{text-align:right}
+[dir=rtl] .tr2::after{left:auto;right:100%;margin-left:0;margin-right:14px}
+[dir=rtl] .wlang{justify-content:flex-start}.wlang .chip{margin:0 6px 0 0}
+[dir=rtl] .tbl2,[dir=rtl] .ssl,[dir=rtl] .k,[dir=rtl] h2{letter-spacing:0}
+[dir=rtl] .tv,[dir=rtl] .n2,[dir=rtl] .pn2,[dir=rtl] #rbt,[dir=rtl] #wt,[dir=rtl] .disp{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .ex2 em,[dir=rtl] .smr>span,[dir=rtl] .tp{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] svg{direction:ltr}
+.tr2::after{left:calc(100% + 18px);margin-left:0}
+[dir=rtl] .tr2::after{left:auto;right:calc(100% + 18px);margin-right:0}
+[dir=rtl] .rc,[dir=rtl] .sms i,[dir=rtl] .plr span,[dir=rtl] .hs input,[dir=rtl] .lwg b,[dir=rtl] .mw b,[dir=rtl] .smc>b{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .smc>b{display:inline-block}
+.wname span{color:var(--red)}
+.wname-ar{font:700 22px "IBM Plex Sans Arabic","DM Sans",sans-serif;color:var(--mut);margin-top:2px;letter-spacing:0}
+.wlogo{display:block;width:min(240px,62vw);height:auto;margin:14px auto 0;fill:#f3f4f6;overflow:visible}.wlogo .lw{fill:var(--red)}
