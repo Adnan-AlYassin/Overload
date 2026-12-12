@@ -1,10 +1,11 @@
+from chrome import CHROME, ARGS
 import json,sys,time
 from playwright.sync_api import sync_playwright
 ERR=[];LOG=[]
 def ok(c,m):
     LOG.append(('PASS ' if c else 'FAIL ')+m)
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=p.chromium.launch(executable_path=CHROME,args=ARGS)
     ctx=b.new_context(viewport={'width':393,'height':852},device_scale_factor=2,has_touch=False)
     FC="".join(f"@font-face{{font-family:'{f}';font-weight:{w};src:url(http://localhost:8765/_fonts/{n})}}" for f,w,n in [('Big Shoulders Display',700,'big-shoulders-display-latin-700-normal.woff2'),('Big Shoulders Display',800,'big-shoulders-display-latin-800-normal.woff2'),('DM Sans',400,'dm-sans-latin-400-normal.woff2'),('DM Sans',500,'dm-sans-latin-500-normal.woff2'),('DM Sans',700,'dm-sans-latin-700-normal.woff2')])
     ctx.route('**/*',lambda r:r.fulfill(body=FC,content_type='text/css') if 'fonts.googleapis' in r.request.url else (r.abort() if 'localhost' not in r.request.url else r.continue_()))
@@ -141,7 +142,7 @@ with sync_playwright() as p:
     names=E("Object.getOwnPropertyNames(window)")
     b.close()
 import re
-src=open('/home/claude/ov/app_new.js').read()
+src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','app_v9.js'),encoding='utf-8').read()
 tops=set(re.findall(r'^(?:const|let|function)\s+([A-Za-z_$][\w$]*)',src,re.M))
 for m in re.finditer(r'^(?:const|let)\s+(.*?);?$',src,re.M):
     pass

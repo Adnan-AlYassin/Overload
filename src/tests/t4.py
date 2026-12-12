@@ -1,10 +1,11 @@
+from chrome import CHROME, ARGS
 import json
 from playwright.sync_api import sync_playwright
 LOG=[];ERR=[]
 def ok(c,m):LOG.append(('PASS ' if c else 'FAIL ')+m)
 FC="".join(f"@font-face{{font-family:'{f}';font-weight:{w};src:url(http://localhost:8765/_fonts/{n})}}" for f,w,n in [('Big Shoulders Display',700,'big-shoulders-display-latin-700-normal.woff2'),('Big Shoulders Display',800,'big-shoulders-display-latin-800-normal.woff2'),('DM Sans',400,'dm-sans-latin-400-normal.woff2'),('DM Sans',500,'dm-sans-latin-500-normal.woff2'),('DM Sans',700,'dm-sans-latin-700-normal.woff2')])
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=p.chromium.launch(executable_path=CHROME,args=ARGS)
     ctx=b.new_context(viewport={'width':393,'height':852},device_scale_factor=2,has_touch=True,accept_downloads=True)
     ctx.route('**/*',lambda r:r.fulfill(body=FC,content_type='text/css') if 'fonts.googleapis' in r.request.url else (r.abort() if 'localhost' not in r.request.url else r.continue_()))
     pg=ctx.new_page();pg.on('pageerror',lambda e:ERR.append(str(e)));pg.on('console',lambda m:ERR.append(m.text) if m.type=='error' and 'Failed to load' not in m.text else None)

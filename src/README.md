@@ -39,7 +39,7 @@ mkdir -p site/_fonts && cp fonts/* site/_fonts/
 cd tests && for t in t2 t4 t7 t8 t9 t10 t11 t12; do python3 $t.py; done
 ```
 
-The tests expect Google Chrome at `/usr/bin/google-chrome` (change `executable_path` if not).
+The tests find Google Chrome on macOS or Linux automatically (see `tests/chrome.py`; set `CHROME=/path/to/chrome` to override). Needs `python3 -m pip install --user playwright`.
 Known outdated checks, not app bugs: t2 "cannot change type of a done set", t4 "invalid backup rejected", t5 "service worker precaches body images".
 
 ## Notes

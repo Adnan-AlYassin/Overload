@@ -1,10 +1,11 @@
+from chrome import CHROME, ARGS
 import json
 from playwright.sync_api import sync_playwright
 exec(open('t6.py').read().split('LOG=[]')[0])
 LOG=[];ERR=[]
 def ok(c,m):LOG.append(('PASS ' if c else 'FAIL ')+m)
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=p.chromium.launch(executable_path=CHROME,args=ARGS)
     ctx=b.new_context(viewport={'width':393,'height':852},device_scale_factor=2)
     ctx.route('**/*',lambda r:r.fulfill(body=FC,content_type='text/css') if 'fonts.googleapis' in r.request.url else (r.abort() if 'localhost' not in r.request.url else r.continue_()))
     pg=ctx.new_page();pg.on('pageerror',lambda e:ERR.append(str(e)))

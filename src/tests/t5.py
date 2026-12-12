@@ -1,8 +1,9 @@
+from chrome import CHROME, ARGS
 from playwright.sync_api import sync_playwright
 LOG=[];ERR=[]
 def ok(c,m):LOG.append(('PASS ' if c else 'FAIL ')+m)
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=p.chromium.launch(executable_path=CHROME,args=ARGS)
     ctx=b.new_context(viewport={'width':393,'height':852})
     ctx.route('**/*',lambda r:r.abort() if 'localhost' not in r.request.url else r.continue_())
     pg=ctx.new_page();pg.on('pageerror',lambda e:ERR.append(str(e)))
