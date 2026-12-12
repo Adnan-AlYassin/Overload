@@ -1,0 +1,58 @@
+# Aqwa (أقوى) — notes for Claude Code
+
+Aqwa is a fitness app (lifting, running, sleep, cycle tracking) built by Adnan in Alexandria, Egypt.
+It is a single-file web app (PWA) hosted on GitHub Pages at https://adnan-alyassin.github.io/Overload/.
+The plan is to launch it on the App Store and Google Play.
+
+## Working with Adnan
+
+- Adnan is **not technical**. When he must do something himself (accounts, settings, Xcode, App Store Connect), give exact click-by-click steps and assume no prior knowledge.
+- **Tell him what you will change before you start.** Keep it short.
+- **Show screenshots of changed screens before pushing live**, then push when he says so. If he says "push", push.
+- He cares a lot about looks: clean, sleek, premium. He rejects anything that looks childish, crowded or "AI-generic". Small buttons, few colours, generous spacing.
+- He tests on an **iPhone (Safari)** and catches layout bugs there. Always think about iPhone Safari, not just Chrome.
+- Arabic must be **Egyptian colloquial**, never formal Arabic. Example: "اعمل جديد" not "إنشاء جديد".
+- Be concise. He decides fast.
+
+## How the app is built
+
+- Live files (repo root): `index.html`, `sw.js`, `manifest.webmanifest`, `img/`, icons. **These are generated. Do not edit them by hand.**
+- Source lives in `src/`. Read `src/README.md` for build, test and release steps.
+- `src/app_v9.js` holds all logic and screens:
+  - `main()` renders Home into `#m`
+  - `sheet()` renders full-screen pages into `#sh` based on `SH.k`
+  - one delegated click handler reads `data-a` / `data-*` attributes
+  - state is the object `S`, saved to localStorage key `pr1` with `save()`
+- Arabic: a MutationObserver translates text nodes through `AR_DICT` (exact strings) and `AR_RX` (regex for strings with numbers) in `src/ar_dict.js`. Every new English string needs an entry. Use `translate="no"` to skip a node.
+- Styles: `src/v9.css` is the newest file. Add new CSS there.
+- **Every release: bump `src/ver.txt`** (the service worker cache name), so phones pick up the update. Tell Adnan to close the app fully and reopen it (twice if needed).
+
+## iPhone Safari lessons (learned the hard way)
+
+- Safari does not reliably lay out flex content inside `<button>`. For tiles, put an inner `<span class="ti">` that does the layout (see `.g2b.sq .ti`).
+- `<input type="time">` has a large built-in minimum width. Give it `width:100%; min-width:0` inside a `minmax(0,1fr)` grid.
+- Test RTL (Arabic) for every new screen: icons and arrows must sit on the correct side.
+
+## Product decisions already made
+
+- Home: Prime at the top, then a 2×2 grid of square tiles (Sleep | Journal streak, START LIFT | START RUN, Training history | Insights), then the Muscles body map.
+- Tab bar: Home | big raised red TRAIN | Me.
+- Hyrox is **hidden** (`HXF=false`) until Adnan has a plan for it. Do not delete its code.
+- Sleep debt: short nights add the full shortfall, long nights repay only half, and the debt fades about 20% a night.
+- Cycle tracking (women only): symptom-led, small phase nudges, learns her own pattern after two cycles. Never present predictions as birth control.
+- Female body map: `img/bf-*`. The 3D view is male-only, so it is hidden for women.
+- Plate calculator: only uses the six plates (25, 20, 15, 10, 5, 2.5 kg) and remembers which ones the user's gym has.
+
+## Never
+
+- Never rename the GitHub repo. The URL would change and users would lose their saved data.
+- Never seed fake data into a real user's account.
+
+## Open items for launch
+
+- **Remind Adnan:** he needs to decide the publisher name and the support/privacy contact email, then build the privacy policy and support pages.
+- Trademark check for "Aqwa" with an Egyptian lawyer (the AGWA fitness marketplace in the Gulf is a possible conflict).
+- Custom domain (for example aqwa.app). Moving domains loses localStorage, so users need backup → restore.
+- App Store and Google Play wrapping (likely Capacitor). Needs Xcode on Adnan's Mac, a $99/yr Apple developer account and a $25 Google Play account.
+- Later: Arabic for the share cards and voice cues.
+- Outdated test checks (not app bugs): t2 "cannot change type of a done set", t4 "invalid backup rejected", t5 "service worker precaches body images".
