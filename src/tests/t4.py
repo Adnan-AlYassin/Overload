@@ -71,7 +71,7 @@ with sync_playwright() as p:
     # finish, then start saved workout -> lk restored
     E("S.ws=null;save();SH=null;render()");wid=E("S.wk.find(w=>w.name==='SS Test').id");E("id=>startWk(id)",wid);ok(E("e=>ws().lk[e]===true",e0),'starting saved workout restores superset')
     # history shows warm-up
-    E("SH={k:'day',d:today};sheet()");ok(E("!!document.querySelector('.wuh')"),'history shows warm-up');shs('37_day_wu')
+    E("SH={k:'day',d:today,ed:(dayWorkouts(today)[0]||{}).key};sheet()");ok(E("!!document.querySelector('.wuh')"),'history shows warm-up');shs('37_day_wu')
     pg.click('.wuh [data-hdw]');ok(E("!(S.wu||[]).length"),'delete warm-up in history')
     # coaching
     E("S.ws=null;S.ph={};for(let i=0;i<5;i++)S.ph[ago(i+1)]=50;S.dlDis=null;S.dlLast=null;S.deload=null;SH=null;save();render()")

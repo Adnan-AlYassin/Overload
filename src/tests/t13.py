@@ -18,7 +18,7 @@ def run(p, tag, W, H, lang):
     k = f'{tag}_{lang}'
     def shot(n):
         if SHOTS or tag == 'iphone15':
-            pg.wait_for_timeout(250); pg.screenshot(path=os.path.join(OUT, f'{k}_{n}.png'))
+            pg.wait_for_timeout(250); E("(()=>{const p=document.getElementById('pill');if(p)p.style.visibility='hidden'})()"); pg.screenshot(path=os.path.join(OUT, f'{k}_{n}.png')); E("(()=>{const p=document.getElementById('pill');if(p)p.style.visibility=''})()")
     def ovf(where): ok(E("document.documentElement.scrollWidth<=innerWidth+1"), f'{k}: no sideways overflow on {where}')
     pg.goto('http://localhost:8765/'); E("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
     if lang == 'ar': pg.click('[data-lang=ar]'); pg.wait_for_timeout(200)
@@ -39,7 +39,7 @@ def run(p, tag, W, H, lang):
     ok(E("!!document.querySelector('.qbb[data-a=qb]')"), f'{k}: Don’t know what to train? button')
     ovf('empty Lift'); shot('03_lift_empty')
     # ---- quick builder, with sore chest
-    E("S.lifts=[1,2,3,4,5].map(i=>({id:900+i,d:today,ex:'Barbell Bench Press',w:80,r:8}));if(!S.ex['Barbell Bench Press']){S.ex['Barbell Bench Press']=['Chest'];S.ex2=S.ex2||{};S.ex2['Barbell Bench Press']=['Triceps','Shoulders']};save()")
+    E("S.lifts=[1,2,3,4,5].map(i=>({id:900+i,d:today,ex:'Barbell Bench Press',w:80,r:8}));S.ex['Barbell Bench Press']=['Chest'];S.ex2=S.ex2||{};S.ex2['Barbell Bench Press']=[];save()")
     ok(E("fat('Chest')>=50"), f'{k}: chest is sore for the test')
     pg.click('[data-a=qb]'); shot('04_q1_time'); ovf('question 1')
     pg.click('[data-qbv="t|45"]'); shot('05_q2_level')

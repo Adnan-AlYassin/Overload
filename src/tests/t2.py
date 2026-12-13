@@ -106,14 +106,14 @@ with sync_playwright() as p:
     # history
     pg.click('.nvt[data-a=hist]');pg.wait_for_timeout(200);shs('13_history')
     pg.click(f'.cd[data-hd="{E("today")}"]');pg.wait_for_timeout(200);shs('14_day')
+    wk=E("document.querySelector('#sh [data-dmn^=w]').dataset.dmn");pg.click(f'[data-dmn="{wk}"]');pg.click(f'[data-ded="{wk}"]');pg.wait_for_timeout(100)
     lid=E("document.querySelector('[data-hl]').dataset.hl")
     pg.fill(f'[data-hl="{lid}"][data-hk="w"]','65');E("document.activeElement.blur()");pg.wait_for_timeout(100)
     ok(E("id=>S.lifts.find(l=>String(l.id)===id).w",lid)==65,'history edit weight')
     n0=E("S.lifts.filter(l=>l.d===today).length");pg.click(f'[data-hdl="{lid}"]');ok(E("S.lifts.filter(l=>l.d===today).length")==n0-1,'history delete set')
     exn=E("document.querySelector('[data-hadd]').dataset.hadd");pg.click(f'[data-hadd="{exn}"]');ok(E("S.lifts.filter(l=>l.d===today).length")==n0,'history add set')
-    pg.select_option('#hxe','Row');pg.click('[data-a=hAddEx]');ok(E("S.lifts.some(l=>l.d===today&&l.ex==='Row')"),'history add exercise')
-    pg.click('[data-hdx="Row"]');pg.click('[data-hdx="Row"]');ok(not E("S.lifts.some(l=>l.d===today&&l.ex==='Row')"),'history delete exercise (two taps)')
-    pg.click(f'.xn[data-xd="{exn}"]');pg.wait_for_timeout(200);shs('15_exdetail');pg.click('[data-a=exBack]');ok(E("SH.k")=='day','exd back to day')
+    ok(not E("!!document.getElementById('hxe')"),'no add-exercise dropdown on day page')
+    pg.click(f'#sh [data-xd="{exn}"]');pg.wait_for_timeout(200);shs('15_exdetail');pg.click('[data-a=exBack]');ok(E("SH.k")=='day','exd back to day')
     d1=E("ago(1)");pg.click('#sh [data-a=hist]');pg.click('[data-hm="-1"]');pg.click('[data-hm="1"]');
     # past day with run delete
     rd=E("S.runs.at(-1).d");pg.click(f'[data-hd="{rd}"]') if E("d=>!!document.querySelector('[data-hd=\"'+d+'\"]')",rd) else None
