@@ -133,3 +133,25 @@ AR_RX.unshift(
 [/^(Chest|Back|Shoulders|Biceps|Triceps|Quads|Hamstrings|Glutes|Calves|Core)((, | · )(Chest|Back|Shoulders|Biceps|Triceps|Quads|Hamstrings|Glutes|Calves|Core|yours))+$/,m=>ARMU(m[0])],
 [/^Options for (.+)$/,m=>'خيارات '+m[1]]
 );
+
+/* v22: Daily 10, incline, update-workout dialog */
+Object.assign(AR_DICT,{
+'Daily 10':'عشر ثواني','10 seconds a day':'10 ثواني في اليوم','Do your first Daily 10':'اعمل أول عشر ثواني',
+'Caffeine after 4 pm?':'قهوة أو كافيين بعد 4 العصر؟','Alcohol today?':'شربت كحول النهارده؟','Late meal?':'أكلت متأخر؟','Screens in bed?':'موبايل في السرير؟','Nap today?':'نمت شوية بالنهار؟','Time outside today?':'قعدت برّه النهارده؟','Stretched today?':'عملت إطالة النهارده؟','Meditated today?':'عملت تأمل النهارده؟',
+'Energy today':'طاقتك النهارده','Stress today':'توترك النهارده','Low':'قليل','High':'عالي','Yes':'آه','No':'لأ',
+'Same as yesterday':'زي امبارح','Same as the day before':'زي اليوم اللي قبله',
+'Redo today':'عيد النهارده','Check in for today':'سجّل النهارده','Change yesterday':'غيّر امبارح','Fill in yesterday':'كمّل امبارح',
+'Insights unlock after 1 more day':'التحليلات هتفتح بعد يوم واحد كمان','Insights unlock after # more days':'التحليلات هتفتح بعد # أيام كمان',
+'Your habits barely change your sleep so far.':'عاداتك لسه مش فارقة في نومك.',
+'Check in before bed to keep your #-day streak':'سجّل قبل ما تنام عشان تحافظ على سلسلة # يوم','Check in before bed to start your streak':'سجّل قبل ما تنام وابدأ سلسلتك',
+'+ Add Daily 10':'+ ضيف عشر ثواني','Daily 10 deleted':'اتمسحت عشر ثواني','Energy #/# · Stress #/#':'الطاقة #/# · التوتر #/#',
+'Needs at least 3 nights after days with a yes and 3 after days with a no. Keep checking in and log your sleep each morning.':'محتاج 3 ليالي على الأقل بعد أيام قلت فيها آه، و3 بعد أيام قلت فيها لأ. كمّل تسجيل وسجّل نومك كل صبح.',
+'Incline (%)':'الميل (%)','Incline walk':'مشي على ميل','Indoor walk':'مشي جوّه','Walk complete':'المشي خلص',
+'Avg incline #% · Climbed # m':'متوسط الميل #% · طلعت # م','Avg incline #% · Climbed # ft':'متوسط الميل #% · طلعت # قدم',
+'Set the same speed and incline as your treadmill, then start. You can change it any time during the run.':'اظبط نفس السرعة والميل اللي على التريدميل، وابدأ. تقدر تغيّرهم في أي وقت وانت بتجري.',
+'Update':'تحدّث','You already have a workout with this name. Update it with today’s exercises, or save this as a new one.':'عندك تمرين بنفس الاسم. حدّثه بتمارين النهارده، أو احفظه كتمرين جديد.',
+'Update workout':'حدّث التمرين','Save as new':'احفظه كجديد','Workout updated':'التمرين اتحدّث'
+});
+const AR_D10IN={'caffeine after 4 pm':'كافيين بعد 4 العصر','alcohol':'كحول','a late meal':'أكل متأخر','screens in bed':'موبايل في السرير','a stressful day':'يوم متوتر','a nap':'نومة بالنهار','time outside':'وقت برّه','stretching':'إطالة','meditation':'تأمل'};
+AR_RX.unshift([/^On days with (.+), you sleep (\d+) min (less|more)$/,m=>AR_D10IN[m[1]]?'في الأيام اللي فيها '+AR_D10IN[m[1]]+'، بتنام '+m[2]+' دقيقة '+(m[3]==='less'?'أقل':'أكتر'):null]);
+AR_RX.unshift([/^Still collecting: (.+)\.$/,m=>{const it=[...m[1].matchAll(/(.+?) \((\d)\/3 with, (\d)\/3 without\)(?:, |$)/g)];if(!it.length)return null;return 'لسه بنجمع: '+it.map(x=>(AR_DICT[x[1]]||x[1])+' ('+x[2]+'/3 مع، '+x[3]+'/3 من غير)').join('، ')+'.'}]);

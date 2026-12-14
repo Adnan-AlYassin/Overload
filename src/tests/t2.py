@@ -122,8 +122,12 @@ with sync_playwright() as p:
     ok(E("document.querySelectorAll('.lr').length")>0,'records card has rows')
     pg.click('.lr');ok(E("SH.k")=='exd','record opens detail');pg.click('[data-a=exBack]');ok(E("SH.k")=='ins','exd back to insights')
     # journal
-    E("SH=null;render()");pg.click('[data-a=jr]');pg.click('[data-jt=alc]');pg.click('[data-jt=caf]');ok(E("S.jr[today].join()")=='alc,caf','journal tags')
-    pg.click('[data-jd]:nth-child(2)');pg.click('[data-jt=none]');ok(E("Array.isArray(S.jr[ago(1)])&&S.jr[ago(1)].length===0"),'nothing to note')
+    def d10(yes):
+        for i in range(8):
+            t=E("D10.q[D10.i][0]");pg.click('[data-d10a="1"]' if t in yes else '[data-d10a="0"]')
+        pg.click('[data-a=d10N]');pg.click('[data-a=d10N]');pg.wait_for_timeout(150)
+    E("SH=null;render()");pg.click('[data-a=jr]');d10(('alc','caf'));ok(sorted(E("S.jr[today]"))==['alc','caf'],'Daily 10 answers saved')
+    pg.click(f'[data-d10="{E("ago(1)")}"]');d10(());ok(E("Array.isArray(S.jr[ago(1)])&&S.jr[ago(1)].length===0"),'all no = nothing to note')
     shs('16_journal');ok(E("jStreak()")>=2,'streak %s'%E("jStreak()"))
     # account quick rest
     E("SH=null;render()");pg.click('.av');pg.click('[data-rest="120"]');ok(E("QR()")==120,'quick rest setting')

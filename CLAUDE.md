@@ -35,8 +35,10 @@ The plan is to launch it on the App Store and Google Play.
 
 ## Product decisions already made
 
-- Home: Prime at the top, then a 2×2 grid of square tiles (Sleep | Journal streak, START LIFT | START RUN, Training history | Insights), then the Muscles body map.
+- Home: Prime at the top, then a 2×2 grid of square tiles (Sleep | Daily 10 streak, START LIFT | START RUN, Training history | Insights), then the Muscles body map.
 - Tab bar: Home | big raised red TRAIN | Me.
+- Daily 10 (Arabic "عشر ثواني", formerly Journal): exactly 10 questions, one per screen. 8 yes/no habits (smart order by sleep effect), then Energy and Stress sliders (Stress always last). Tags stay in `S.jr[d]`, sliders in `S.jm[d]`. The old "Stressful day" tag is no longer asked but is kept in old data and comparisons. Only today and yesterday can be filled in.
+- Treadmill runs store average incline (`inc`) and height climbed (`climb`, m). 100 m climbed counts like 1 extra km in Prime's load. Under 6.5 km/h average it is labelled Indoor walk (Incline walk at 3%+).
 - Hyrox is **hidden** (`HXF=false`) until Adnan has a plan for it. Do not delete its code.
 - Sleep debt: short nights add the full shortfall, long nights repay only half, and the debt fades about 20% a night.
 - Cycle tracking (women only): symptom-led, small phase nudges, learns her own pattern after two cycles. Never present predictions as birth control.

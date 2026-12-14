@@ -140,9 +140,12 @@ def run(p, tag, W, H, lang):
     # ---- yesterday-only sleep and journal
     day(D1)
     ok(E("document.querySelectorAll('#sh .dc .dmb').length")==2, f'{k}: yesterday: sleep and journal have ⋯')
-    pg.click('[data-dmn="j"]'); pg.click('[data-ded="j"]'); pg.click('[data-djt="alc"]')
-    ok(E("S.jr[ago(1)]")==['caf','alc'], f'{k}: journal edited for yesterday')
-    pg.click('.dok[data-ded=""]')
+    pg.click('[data-dmn="j"]'); pg.click('[data-ded="j"]'); pg.wait_for_timeout(100)
+    for i in range(8):
+        t = E("D10.q[D10.i][0]"); pg.click('[data-d10a="1"]' if t in ('caf','alc') else '[data-d10a="0"]')
+    pg.click('[data-a=d10N]'); pg.click('[data-a=d10N]'); pg.wait_for_timeout(150)
+    ok(sorted(E("S.jr[ago(1)]"))==['alc','caf'], f'{k}: Daily 10 changed for yesterday')
+    pg.click('[data-a=d10Back]'); pg.wait_for_timeout(100); ok(E("SH.k")=='day', f'{k}: back to the day page')
     pg.click('[data-dmn="s"]'); pg.click('[data-ded="s"]'); pg.click('[data-dsl="0.5"]'); pg.click('[data-a=dslSave]')
     ok(E("S.sleep.find(s=>s.d===ago(1)).h")==8, f'{k}: sleep changed to 8h for yesterday')
     ovf('yesterday'); shot('13_yesterday')
