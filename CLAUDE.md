@@ -46,6 +46,8 @@ The plan is to launch it on the App Store and Google Play.
 - GPS runs (v24): a Kalman filter (`gkFeed`) weights every reading by its accuracy and uses the GPS-reported speed when it is good; at Finish a smoother (`gkFinal`) recomputes the distance. Readings are only refused above 150 m accuracy. Gaps (phone locked, in a pocket, signal lost) are joined in a straight line and the clock keeps counting; only Pause starts a new segment. Tests: `tests/t16.py` (true-distance tracks, before vs after).
 - Saved runs keep km to the metre (not 0.1 km), so pace is right.
 - Workout share card (`sumCard`): lists every exercise with its own set count, wraps long names to two lines (never cuts letters), shows the top 5 by sets plus "+N more", shows Heaviest lift when there are no PRs, and uses the Prime 3D barbell. Labels follow the app language; exercise and workout names stay as typed. Tests: `tests/t17.py`.
+- First launch (v25): the welcome screen shows only the AQWA logo, the barbell and GET STARTED. Then 4 intro screens (Smart targets, Prime score, Lift and run, Daily 10; list in `INS`), then setup. Only for people without a profile. A phone that never opened the app starts in the phone's language; the switch sits on the intro screens. The name screen has a quiet "Restore from backup" that goes straight to Home.
+- Training history (v25): every past workout and run on the day page has a Share button that makes the same cards as after training (`dayShare`). A workout without a saved duration shows Exercises instead of Duration. Tests: `tests/t18.py`.
 - Plate calculator: only uses the six plates (25, 20, 15, 10, 5, 2.5 kg) and remembers which ones the user's gym has.
 
 ## Never

@@ -11,7 +11,7 @@ with sync_playwright() as p:
     E=lambda js,*a:pg.evaluate(js,*a)
     def shot(n,full=False):pg.wait_for_timeout(300);pg.screenshot(path=f'shots/{n}.png',full_page=full)
     pg.goto('http://localhost:8765/');E("localStorage.clear()");pg.reload();pg.wait_for_timeout(700)
-    pg.click('[data-a=goOb]');pg.wait_for_timeout(300)
+    pg.click('[data-a=goIn]');pg.click('[data-a=goOb]');pg.wait_for_timeout(300)
     pg.fill('[data-ob=name]','Mona');pg.click('[data-a=nx]');ok('Pick an option for sex' in E("$('#sh').innerText"),'sex required')
     pg.click('[data-o1="sex|x"]');shot('120_ob_x')
     ok('less accurate' in E("$('#sh').innerText"),'prefer-not note shown')

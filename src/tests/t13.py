@@ -21,6 +21,7 @@ def run(p, tag, W, H, lang):
             pg.wait_for_timeout(250); E("(()=>{const p=document.getElementById('pill');if(p)p.style.visibility='hidden'})()"); pg.screenshot(path=os.path.join(OUT, f'{k}_{n}.png')); E("(()=>{const p=document.getElementById('pill');if(p)p.style.visibility=''})()")
     def ovf(where): ok(E("document.documentElement.scrollWidth<=innerWidth+1"), f'{k}: no sideways overflow on {where}')
     pg.goto('http://localhost:8765/'); E("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
+    pg.click('[data-a=goIn]')
     if lang == 'ar': pg.click('[data-lang=ar]'); pg.wait_for_timeout(200)
     # ---- sign-up, new user
     pg.click('[data-a=goOb]')

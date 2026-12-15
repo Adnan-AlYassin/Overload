@@ -15,7 +15,7 @@ with sync_playwright() as p:
     ok(E("document.title")=='Aqwa','page title Aqwa')
     ok(E("!!document.querySelector('svg.wlogo .lw')"),'drawn wordmark present')
     pg.screenshot(path='shots/70_welcome_aqwa.png')
-    pg.click('[data-lang=ar]');pg.wait_for_timeout(300);pg.screenshot(path='shots/71_welcome_aqwa_ar.png')
+    E("S.lang='ar';applyDir();render()");pg.wait_for_timeout(300);pg.screenshot(path='shots/71_welcome_aqwa_ar.png')
     ok(E("document.querySelector('svg.wlogo').getAttribute('aria-label')")=='Aqwa','wordmark untouched by translation')
     E("S.lang='en';S.in=true;S.profile={name:'A',units:'metric',goals:['strength'],days:3,need:8};save();applyDir();SH=null;render()")
     t=E("document.body.innerText");ok('Overload' not in t,'no Overload on Today')
