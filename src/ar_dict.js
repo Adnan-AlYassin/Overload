@@ -155,3 +155,4 @@ Object.assign(AR_DICT,{
 const AR_D10IN={'caffeine after 4 pm':'كافيين بعد 4 العصر','alcohol':'كحول','a late meal':'أكل متأخر','screens in bed':'موبايل في السرير','a stressful day':'يوم متوتر','a nap':'نومة بالنهار','time outside':'وقت برّه','stretching':'إطالة','meditation':'تأمل'};
 AR_RX.unshift([/^On days with (.+), you sleep (\d+) min (less|more)$/,m=>AR_D10IN[m[1]]?'في الأيام اللي فيها '+AR_D10IN[m[1]]+'، بتنام '+m[2]+' دقيقة '+(m[3]==='less'?'أقل':'أكتر'):null]);
 AR_RX.unshift([/^Still collecting: (.+)\.$/,m=>{const it=[...m[1].matchAll(/(.+?) \((\d)\/3 with, (\d)\/3 without\)(?:, |$)/g)];if(!it.length)return null;return 'لسه بنجمع: '+it.map(x=>(AR_DICT[x[1]]||x[1])+' ('+x[2]+'/3 مع، '+x[3]+'/3 من غير)').join('، ')+'.'}]);
+Object.assign(AR_DICT,{'Heaviest lift':'أتقل وزن','+# more':'و# كمان','Workout complete':'التمرين خلص'});

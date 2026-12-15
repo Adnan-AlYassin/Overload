@@ -4,7 +4,8 @@ b=open('base.html',encoding='utf-8').read();js=open('app_v9.js',encoding='utf-8'
 dic=open('ar_dict.js',encoding='utf-8').read() if os.path.exists('ar_dict.js') else ''
 css=''.join(open(f,encoding='utf-8').read() for f in ['extra.css','theme_a.css','v5.css','v7.css','v9.css'])
 old=max(re.findall(r'<script>(.*?)</script>',b,re.S),key=len);assert b.count(old)==1
-out=b.replace(old,dic+'\n'+js).replace('</style><script src="https://cdnjs','\n'+css+'</style><script src="https://cdnjs',1)
+out=b.replace(old,dic+'\n'+js).replace('</style></head>','\n'+css+'</style></head>',1)
+assert css[:200] in out,'extra CSS not injected'
 fab='<button class="fab" data-a="start">START</button>';assert out.count(fab)==1
 out=out.replace(fab,'<nav id="tb" class="tb" hidden aria-label="Main"></nav>')
 fl='family=DM+Sans:wght@400;500;700&display=swap';assert out.count(fl)==1

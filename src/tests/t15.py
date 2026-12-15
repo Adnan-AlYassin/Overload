@@ -183,7 +183,7 @@ def run(p, tag, W, H, lang):
     shot('12_tm_live')
     E("tmFinish()"); pg.wait_for_timeout(150)
     r = E("S.runs.at(-1)")
-    ok(r['inc']==9 and r['climb']==150 and r['km']==1.7, f'{k}: run saved with avg incline 9% and climbed 150 m ({r.get("inc")}, {r.get("climb")}, {r.get("km")})')
+    ok(r['inc']==9 and r['climb']==150 and abs(r['km']-1.667)<0.002, f'{k}: run saved with avg incline 9% and climbed 150 m, km to the metre ({r.get("inc")}, {r.get("climb")}, {r.get("km")})')
     ok(E("S.tmInc")==10, f'{k}: last incline remembered')
     ft = txt()
     ok(('Avg incline 9% · Climbed 150 m' in ft and 'Incline walk' in ft and 'Walk complete' in ft) if not AR else ('متوسط الميل 9% · طلعت 150 م' in ft and 'مشي على ميل' in ft), f'{k}: finish screen shows incline, climb and Incline walk')

@@ -137,7 +137,7 @@ with sync_playwright() as p:
     E("S.profile.units='metric';save();SUM=null;SH=null;render()")
     # old features still fine
     E("SH={k:'rset'};sheet()");pg.click('[data-a=rSim]');pg.wait_for_timeout(2500);pg.click('[data-a=rFin]');pg.wait_for_timeout(300);ok(E("RUN&&RUN.state")in('done','short'),'sim run finishes: '+str(E("RUN.state")))
-    E("RUN=null;SH={k:'b3d'};sheet()");pg.wait_for_timeout(300);ok('could not load' in E("$('#gl').innerText"),'3D fails gracefully without Three.js')
+    E("RUN=null;SH=null;render()");ok(E("typeof init3d==='undefined'&&typeof THREE==='undefined'"),'3D view removed')
     # empty workout finish
     E("SH=null;render()");pg.click('[data-tab=train]');E('openWs()');pg.click('[data-a=fin]');ok(E("SH===null"),'empty finish just toasts')
     # reload persistence

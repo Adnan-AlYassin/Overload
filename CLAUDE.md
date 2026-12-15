@@ -42,7 +42,10 @@ The plan is to launch it on the App Store and Google Play.
 - Hyrox is **hidden** (`HXF=false`) until Adnan has a plan for it. Do not delete its code.
 - Sleep debt: short nights add the full shortfall, long nights repay only half, and the debt fades about 20% a night.
 - Cycle tracking (women only): symptom-led, small phase nudges, learns her own pattern after two cycles. Never present predictions as birth control.
-- Female body map: `img/bf-*`. The 3D view is male-only, so it is hidden for women.
+- Female body map: `img/bf-*`. The 3D body view was removed for good in v24 (code, three.js and `img/3d-*`). Do not bring it back.
+- GPS runs (v24): a Kalman filter (`gkFeed`) weights every reading by its accuracy and uses the GPS-reported speed when it is good; at Finish a smoother (`gkFinal`) recomputes the distance. Readings are only refused above 150 m accuracy. Gaps (phone locked, in a pocket, signal lost) are joined in a straight line and the clock keeps counting; only Pause starts a new segment. Tests: `tests/t16.py` (true-distance tracks, before vs after).
+- Saved runs keep km to the metre (not 0.1 km), so pace is right.
+- Workout share card (`sumCard`): lists every exercise with its own set count, wraps long names to two lines (never cuts letters), shows the top 5 by sets plus "+N more", shows Heaviest lift when there are no PRs, and uses the Prime 3D barbell. Labels follow the app language; exercise and workout names stay as typed. Tests: `tests/t17.py`.
 - Plate calculator: only uses the six plates (25, 20, 15, 10, 5, 2.5 kg) and remembers which ones the user's gym has.
 
 ## Never
@@ -56,5 +59,5 @@ The plan is to launch it on the App Store and Google Play.
 - Trademark check for "Aqwa" with an Egyptian lawyer (the AGWA fitness marketplace in the Gulf is a possible conflict).
 - Custom domain (for example aqwa.app). Moving domains loses localStorage, so users need backup → restore.
 - App Store and Google Play wrapping (likely Capacitor). Needs Xcode on Adnan's Mac, a $99/yr Apple developer account and a $25 Google Play account.
-- Later: Arabic for the share cards and voice cues.
+- Later: Arabic for the run share card and voice cues (the workout card is done).
 - Outdated test checks (not app bugs): t2 "cannot change type of a done set", t4 "invalid backup rejected", t5 "service worker precaches body images".
