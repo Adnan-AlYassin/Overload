@@ -1,0 +1,15 @@
+{
+  "appId": "app.aqwa.ios",
+  "appName": "Aqwa",
+  "webDir": "../src/site",
+  "backgroundColor": "#0e0f12",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0e0f12"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "presentationOptions": []
+    }
+  }
+}

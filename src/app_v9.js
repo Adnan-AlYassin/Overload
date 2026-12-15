@@ -372,12 +372,12 @@ function unlockAudio(){try{const A=window.AudioContext||window.webkitAudioContex
 function beep(){try{if(!AC||S.snd===false)return;if(AC.state!=='running')AC.resume();const t=AC.currentTime+.02;[[659.25,0],[987.77,.16]].forEach(([f,d])=>[[1,.16],[2,.03]].forEach(([h,v])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(v,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+1.15)}))}catch(e){}}
 let RWL=null;function rwl(on){try{if(on){if(!RWL&&navigator.wakeLock&&document.visibilityState==='visible'){RWL=1;navigator.wakeLock.request('screen').then(w=>{if(RWL!==1){w.release().catch(()=>{});return}RWL=w}).catch(()=>{RWL=null})}}else if(RWL){if(RWL!==1)RWL.release().catch(()=>{});RWL=null}}catch(e){RWL=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&REST){RWL=null;rwl(1)}});
-function rest(sec){sec=sec||QR();REST={end:Date.now()+sec*1000,tot:sec};rwl(1);restUi()}
+function rest(sec){sec=sec||QR();REST={end:Date.now()+sec*1000,tot:sec};rwl(1);restUi();if(NAT())setTimeout(nSync,0)}
 const restLeft=()=>REST?Math.max(0,Math.ceil((REST.end-Date.now())/1000)):0;
 function restBarHtml(){if(REST){const n=restLeft();return `<div class="rbp"><i id="rbi" style="width:${n/REST.tot*100}%"></i></div><small style="flex:none">Rest</small><span class="disp" id="rbt">${fmt(n)}</span><button class="rc" data-ra="-15" aria-label="15 seconds less">−15</button><button class="rc" data-ra="15" aria-label="15 seconds more">+15</button><button class="rc" data-a="rskip">Skip</button>`}return `<button class="qr" data-a="qrest">Quick ${fmt(QR())}</button><button class="rbb" data-a="rpick">Rest timer</button>`}
 function rpkHtml(){return `<div class="rpk"><div class="th"><b>Rest for</b><button class="x" data-a="rpick">Cancel</button></div><div style="margin-top:8px">${[30,60,90,120,150,180,240,300].map(x=>`<button class="chip" data-rq="${x}">${fmt(x)}</button>`).join('')}</div><div style="display:flex;gap:8px"><input class="inp" id="rqc" placeholder="Custom, e.g. 2:15" style="margin:0;padding:10px 12px"><button class="chip on" data-a="rqgo" style="margin:0;flex:none">Start</button></div></div>`}
 function restUi(){const b=SH&&SH.k==='ws'?$('#rb'):null,n=restLeft();if(b){const m=REST?'run':'idle';if(b.dataset.m!==m){b.dataset.m=m;b.innerHTML=restBarHtml();return}if(REST){const t=$('#rbt'),i=$('#rbi');if(t)t.textContent=fmt(n);if(i)i.style.width=(n/REST.tot*100)+'%'}return}if(REST){const p=$('#pill');p.hidden=false;p.textContent='Rest '+fmt(n)}}
-setInterval(()=>{if(!REST){if(RWL)rwl(0);return}if(restLeft()<=0){REST=null;rwl(0);beep();try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}toast('Rest over. Next set.');restUi();return}restUi()},250);
+setInterval(()=>{if(!REST){if(RWL)rwl(0);return}if(restLeft()<=0){const late=Date.now()-REST.end>3000;REST=null;rwl(0);if(!(NAT()&&late)){beep();nBuzz();try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}toast('Rest over. Next set.');restUi();return}restUi()},250);
 
 /* ===== swap ===== */
 function swapList(){const o=SH.ex,m=MA(o),w=ws(),pool=[...Object.keys(S.ex).map(n=>({n,m:MA(n)})),...LIB.filter(x=>!(x.n in S.ex))].filter(x=>x.n!==o&&!w.ex.includes(x.n)),sc=x=>{const a=new Set(m),b=new Set(x.m),i=[...a].filter(y=>b.has(y)).length,u=new Set([...a,...b]).size;return u&&i?i/u+(x.m[0]===m[0]?.2:0):0},q=(SH.q||'').toLowerCase().trim();
@@ -871,4 +871,27 @@ if(!S.wk)S.wk=Object.keys(TPL).map((n,i)=>({id:'w'+i,name:n+' day',ex:[...TPL[n]
 if(!S.plan&&S.profile&&S.profile.days)autoPlan();
 applyDir();if(!S.in)SH={k:'welcome'};else if(!S.profile)SH={k:'onb'};
 exNorm();render();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(!NAT()&&'serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* ===== iPhone app (Capacitor): Live Activity, rest notification, haptics. Does nothing in a browser. ===== */
+function NAT(){try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}}
+function NP(n){try{return NAT()&&Capacitor.Plugins?Capacitor.Plugins[n]||null:null}catch(e){return null}}
+function nBuzz(){const H=NP('Haptics');if(H)H.notification({type:'SUCCESS'}).catch(()=>{})}
+let LA_K='',LA_ON=false,LA_BUSY=false,LN_END=0,LN_ASK=false;
+function bi(t){return '\u2068'+t+'\u2069'}
+function laState(){const w=S.ws;if(!w||w.past||w.d!==today||!w.ex||!w.ex.length)return null;
+ const e=w.ex.find(x=>(w.rows[x]||[]).some(r=>!r.ok))||w.ex[w.ex.length-1],R=w.rows[e]||[],tot=R.length,dn=R.filter(r=>r.ok).length,cur=Math.max(1,Math.min(tot,dn+1)),en=T(e),
+  sl=n=>LANG()==='ar'?'مجموعة '+n:'Set '+n,el=Math.round(wEl(w)),rs=!!REST&&!w.pz;
+ return {name:w.name||T('Workout'),rtl:LANG()==='ar',exercise:en,setLine:LANG()==='ar'?'مجموعة '+cur+' من '+tot:'Set '+cur+' of '+tot,setShort:cur+'/'+tot,
+  resting:rs,restStart:rs?REST.end-REST.tot*1000:0,restEnd:rs?REST.end:0,restLabel:T('Rest'),
+  nextLine:T('Next')+': '+bi(en)+' · '+sl(cur),goLine:(LANG()==='ar'?'يلا':'Go')+': '+bi(en)+' · '+sl(cur),
+  started:w.t0&&!w.pz?Date.now()-el*1000:0,paused:!!w.pz,elapsed:el}}
+function laSync(){const P=NP('AqwaLive');if(!P||LA_BUSY)return;const st=laState(),k=st?JSON.stringify({...st,started:Math.round(st.started/5000),elapsed:st.paused?st.elapsed:0}):'';
+ if(k===LA_K)return;LA_K=k;LA_BUSY=true;const done=()=>{LA_BUSY=false};
+ if(!st){if(LA_ON){LA_ON=false;P.end().then(done,done)}else done();return}
+ if(!LA_ON||st.name!==LA_ON.name||st.rtl!==LA_ON.rtl){if(!LA_ON&&!LN_ASK){const N=NP('LocalNotifications');if(N){LN_ASK=true;N.requestPermissions().catch(()=>{})}}LA_ON={name:st.name,rtl:st.rtl};P.start(st).then(done,()=>{LA_ON=false;done()})}else P.update(st).then(done,done)}
+function lnSync(){const N=NP('LocalNotifications');if(!N)return;const end=REST&&S.snd!==false?REST.end:0;if(end===LN_END)return;LN_END=end;
+ N.cancel({notifications:[{id:7001}]}).catch(()=>{});if(!end||end<Date.now()+1500)return;const st=laState();
+ const go=()=>N.schedule({notifications:[{id:7001,title:T('Rest over'),body:st?st.goLine:T('Rest over. Next set.'),sound:'rest_done.caf',schedule:{at:new Date(end),allowWhileIdle:true}}]}).catch(()=>{});
+ if(LN_ASK)go();else{LN_ASK=true;N.requestPermissions().then(go,go)}}
+function nSync(){laSync();lnSync()}
+if(NAT()){setInterval(nSync,500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){LA_BUSY=false;nSync()}});window.addEventListener('pagehide',nSync)}

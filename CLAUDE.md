@@ -48,6 +48,26 @@ The plan is to launch it on the App Store and Google Play.
 - Workout share card (`sumCard`): lists every exercise with its own set count, wraps long names to two lines (never cuts letters), shows the top 5 by sets plus "+N more", shows Heaviest lift when there are no PRs, and uses the Prime 3D barbell. Labels follow the app language; exercise and workout names stay as typed. Tests: `tests/t17.py`.
 - Plate calculator: only uses the six plates (25, 20, 15, 10, 5, 2.5 kg) and remembers which ones the user's gym has.
 
+## iPhone app (Capacitor, branch `ios-app` until merged)
+
+- Lives in `ios-app/` (Capacitor 9, Swift Package Manager, no CocoaPods). `webDir` is `../src/site`, the same build output as the website, so `src/` stays the single source. The live site is never touched by an iPhone build.
+- Build: `cd ios-app && npm run build` (runs `src/build.py`, then `npx cap sync ios`), then
+  `cd ios/App && xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'id=<sim>' -derivedDataPath ../DerivedData -quiet build`.
+  xcodebuild must run **outside the sandbox** (actool fails with "AssetCatalogSimulatorAgent" otherwise). Do not open the Xcode GUI: the Mac is a 2019 Intel MacBook Pro with 8 GB RAM. Use one simulator (iPhone 17 Pro, runtime iOS 26.3). If it stops redrawing, memory is full: shut it down and boot again.
+- Native files: `ios/App/App/AqwaLivePlugin.swift` (plugin `AqwaLive`: start/update/end/available, registered in `AqwaBridgeViewController`), `ios/App/Shared/AqwaWorkoutAttributes.swift` (shared by app and widget), `ios/App/AqwaLiveActivity/` (widget extension: Lock Screen + Dynamic Island, bundle id `app.aqwa.ios.LiveActivity`), `ios/App/App/rest_done.caf` (the rest chime as a notification sound). The pbxproj was edited by script; keep target and file lists in sync if you add files.
+- Web side (`src/app_v9.js`): `NAT()` is true only inside the app. `laState()` builds the Live Activity state, `laSync()` starts/updates/ends it, `lnSync()` schedules the "Rest over" local notification (id 7001, plays `rest_done.caf`, vibrates when locked; skipped when Aqwa sound is off). In a browser all of this does nothing. The service worker is not registered inside the app.
+- Live Activity texts follow the app language; exercise and workout names stay as typed (wrapped with `bi()` so mixed Arabic/English reads right).
+- Known limit: after rest ends while locked, the countdown sits at 0:00 until iOS refreshes it; the notification announces "Go".
+- The iPhone app has its **own storage**, separate from the Safari PWA. Users move data with Backup → Restore.
+- Bundle id `app.aqwa.ios`, display name Aqwa.
+
+## Later: TestFlight and the App Store
+
+- Apple Developer Program ($99/yr) in the publisher's name. Then App IDs for `app.aqwa.ios` and `app.aqwa.ios.LiveActivity` (same team), signing certificates and provisioning profiles (let Xcode Cloud / automatic signing manage them).
+- Adnan's iPhone runs iOS 27.2, newer than Xcode 26.3 supports, so real-device testing goes through **cloud builds + TestFlight**: Xcode Cloud (25 free hours a month with the membership) or GitHub Actions macOS runners.
+- **April 2027:** Apple will require apps to be built with the iOS 27 SDK (Xcode 27). Xcode 27 needs a macOS version that the 2019 Intel MacBook Pro may not run, so App Store builds must come from the cloud (or a newer Mac).
+- App Store Connect: app record, privacy policy URL, support URL, screenshots, age rating, export compliance (no encryption beyond HTTPS).
+
 ## Never
 
 - Never rename the GitHub repo. The URL would change and users would lose their saved data.
@@ -58,6 +78,7 @@ The plan is to launch it on the App Store and Google Play.
 - **Remind Adnan:** he needs to decide the publisher name and the support/privacy contact email, then build the privacy policy and support pages.
 - Trademark check for "Aqwa" with an Egyptian lawyer (the AGWA fitness marketplace in the Gulf is a possible conflict).
 - Custom domain (for example aqwa.app). Moving domains loses localStorage, so users need backup → restore.
-- App Store and Google Play wrapping (likely Capacitor). Needs Xcode on Adnan's Mac, a $99/yr Apple developer account and a $25 Google Play account.
+- iPhone wrapping is done in `ios-app/` (see above). Still needed: $99/yr Apple developer account, cloud builds + TestFlight. Google Play ($25) not started.
+- Apple Watch app: after the iPhone app works on a real phone.
 - Later: Arabic for the run share card and voice cues (the workout card is done).
 - Outdated test checks (not app bugs): t2 "cannot change type of a done set", t4 "invalid backup rejected", t5 "service worker precaches body images".
