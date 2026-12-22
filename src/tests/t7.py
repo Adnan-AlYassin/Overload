@@ -39,8 +39,8 @@ with sync_playwright() as p:
     wv=E("document.querySelector('#sh input[data-k=w]').value");ph=E("document.querySelector('#sh input[data-k=w]').placeholder");ok(wv!='' and wv==ph,f'weight auto-filled from last time ({wv})')
     shot('85_typed')
     pg.locator('#sh .xm').first.click();shot('86_menu')
-    ok('Superset with next' in E("$('#sh').innerText"),'superset in ⋯ menu')
-    pg.locator('#sh [data-lk]').first.click();pg.wait_for_timeout(200);ok(E("ws().lk[ws().ex[0]]")==True,'superset set from menu');shot('87_ss')
+    ok('Superset with next' in E("$('.ps').innerText"),'superset in ⋯ menu')
+    pg.locator('.ps [data-lk]').first.click();pg.wait_for_timeout(200);ok(E("ws().lk[ws().ex[0]]")==True,'superset set from menu');shot('87_ss')
     # new workout flow
     E("S.ws=null;REST=null;save();document.querySelector('#pill').hidden=true;SH={k:'tLift',w:null};sheet()");pg.click('.crn');shot('88_new_workout')
     h=E("$('#sh').innerText");ok('Browse the exercise library' in h and 'Create new exercise' in h,'library + create buttons');ok(E("document.querySelectorAll('#sh [data-wa]').length")==0,'no exercise chip list')

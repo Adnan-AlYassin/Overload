@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Overload</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Overload"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0e0f12">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e0f12;--card:#17191e;--card2:#22252c;--ink:#f3f4f6;--mut:#8a909c;--line:#323640;--red:#e5383b;--blue:#2f6bff;--yel:#f5c518;--grn:#2fbf71;--wht:#eceff4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -150,7 +150,7 @@ return `<svg class="bsv" viewBox="0 0 360 120" role="img" aria-label="Prime ${P}
 function bellOld(P){const n=Math.round(P/20),c=['var(--red)','var(--blue)','var(--yel)','var(--grn)','var(--wht)'],hs=[104,92,78,64,50];let s='';
 for(let i=0;i<5;i++){const on=i<n,h=hs[i],y=60-h/2,a=`class="pl" style="animation-delay:${i*90}ms" y="${y}" width="13" height="${h}" rx="3" fill="${on?c[i]:'none'}" stroke="${on?c[i]:'var(--line)'}" stroke-width="2" ${on?'':'stroke-dasharray="4 4"'}`;s+=`<rect ${a} x="${81-i*15}"/><rect ${a} x="${264+i*15}"/>`}
 return `<svg viewBox="0 0 360 120" role="img" aria-label="Prime ${P} of 100, ${n} of 5 plates loaded"><rect x="6" y="57" width="348" height="6" rx="3" fill="var(--line)"/>${s}</svg>`}
-function toast(t){const p=$('#pill');p.textContent=t;p.hidden=false;clearTimeout(timer);timer=setTimeout(()=>p.hidden=true,2600)}
+function toast(t){const p=$('#pill');p.classList.add('tu');p.textContent=t;p.hidden=false;clearTimeout(timer);timer=setTimeout(()=>p.hidden=true,2600)}
 function nextW(){if(!S.wk||!S.wk.length)return null;const pid=S.plan&&S.plan[new Date().getDay()],pw=pid&&S.wk.find(x=>x.id===pid);if(pw)return pw;const f=w=>Math.max(0,...S.lifts.filter(l=>w.ex.includes(l.ex)).map(l=>+new Date(l.d)));return [...S.wk].sort((a,b)=>f(a)-f(b))[0]}
 function mainOld(){const x=pr(),P=x.P,nt=nextW(),bank=S.sleep.slice(-7).map(s=>r1(s.h-NEED())),bs=r1(bank.reduce((a,b)=>a+b,0)),mx=Math.max(...bank.map(Math.abs),1);
 $('#m').innerHTML=`<div class="top"><h1 style="font-size:26px">Overload</h1><small>${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'})}</small></div>

@@ -126,7 +126,7 @@ def run(p, tag, W, H, lang):
     sore_old = E("(()=>{const keep=S.lifts;S.lifts=[{id:1,d:ago(4),ex:'Barbell Bench Press',w:80,r:8}];const a=fat('Chest');S.lifts=[{id:1,d:today,ex:'Barbell Bench Press',w:80,r:8}];const b=fat('Chest');S.lifts=keep;return [a,b]})()")
     ok(sore_old[1] > 0 and sore_old[0] <= sore_old[1]*0.2, f'{k}: workout from 4 days ago barely counts for soreness {sore_old}')
     # ---- future days blocked
-    day(T); ok(not E("!!document.querySelector('[data-a=fgt]')"), f'{k}: no Forgot button on today')
+    day(T); pg.wait_for_timeout(600); ok(not E("!!document.querySelector('[data-a=fgt]')"), f'{k}: no Forgot button on today')
     day(FUT); ok(not E("!!document.querySelector('[data-a=fgt]')") and ('hasn’t happened' in E("$('#sh').innerText") or 'لسه مجاش' in E("$('#sh').innerText")), f'{k}: future day: nothing to log')
     E("SH={k:'hist'};sheet()"); ok(E("[...document.querySelectorAll('[data-hd]')].filter(b=>b.dataset.hd>today).every(b=>b.disabled)"), f'{k}: future days in calendar disabled')
     n0 = E("S.runs.length"); E(f"SH={{k:'fgR',d:'{FUT}',re:{{ty:'out'}}}};sheet()"); pg.fill('#prk', '5'); pg.fill('#prm', '25'); pg.click('[data-a=fgRSave]')

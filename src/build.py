@@ -17,17 +17,19 @@ open('site/index.html','w',encoding='utf-8').write(out)
 os.makedirs('site/img',exist_ok=True)
 for f in glob.glob('site/img/*'):os.remove(f)
 for f in glob.glob('img/*.webp'):shutil.copy(f,'site/img/')
-pre=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png']+['./img/'+os.path.basename(f) for f in sorted(glob.glob('img/b-*.webp')+glob.glob('img/bf-*.webp'))]
+pre=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./favicon.svg']+['./img/'+os.path.basename(f) for f in sorted(glob.glob('img/b-*.webp')+glob.glob('img/bf-*.webp'))]
 ver=open('ver.txt').read().strip()
-sw="const C='aqwa-"+ver+"',A="+repr(pre).replace("'",'"')+";\nself.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));\nself.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)))});\n"
+sw="const C='orso-"+ver+"',A="+repr(pre).replace("'",'"')+";\nself.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));\nself.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)))});\n"
 open('site/sw.js','w').write(sw)
 print('index KB',len(out.encode())//1024,'imgs',len(glob.glob('site/img/*')))
 h=open('site/index.html',encoding='utf-8').read()
-for o,n in [('<title>Overload</title>','<title>Aqwa</title>'),('name="apple-mobile-web-app-title" content="Overload"','name="apple-mobile-web-app-title" content="Aqwa"'),('content="Overload, a dark fitness tracker','content="Aqwa (أقوى), a dark fitness tracker')]:
+for o,n in [('<title>Overload</title>','<title>ORSO</title>'),('name="apple-mobile-web-app-title" content="Overload"','name="apple-mobile-web-app-title" content="ORSO"'),('content="Overload, a dark fitness tracker','content="ORSO (أورسو), a dark fitness tracker')]:
     assert h.count(o)==1,o;h=h.replace(o,n)
 assert 'Overload' not in h.replace('overload','') ,[m.start() for m in __import__('re').finditer('Overload',h)][:3]
 open('site/index.html','w',encoding='utf-8').write(h)
+for f in ('icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','favicon.ico'):shutil.copy('../brand/icons/web/'+f,'site/')
+shutil.copy('../brand/icons/favicon.svg','site/')
 import json
-m=json.load(open('manifest.webmanifest'));m['name']='Aqwa';m['short_name']='Aqwa';m['lang']='en'
+m=json.load(open('manifest.webmanifest'));m['name']='ORSO';m['short_name']='ORSO';m['lang']='en'
 json.dump(m,open('site/manifest.webmanifest','w'),indent=1,ensure_ascii=False)
 print('renamed ok')

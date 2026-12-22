@@ -32,7 +32,7 @@ with sync_playwright() as p:
     # backup save -> download
     E("SH={k:'acct'};sheet()")
     with pg.expect_download() as dl: pg.click('#sh [data-a=bkSave]')
-    path=dl.value.path();txt=open(path).read();j=json.loads(txt);ok(j['app']=='aqwa' and len(j['data']['lifts'])>10,'backup file downloaded (%d sets) name=%s'%(len(j['data']['lifts']),dl.value.suggested_filename))
+    path=dl.value.path();txt=open(path).read();j=json.loads(txt);ok(j['app']=='orso' and len(j['data']['lifts'])>10,'backup file downloaded (%d sets) name=%s'%(len(j['data']['lifts']),dl.value.suggested_filename))
     ok(E("S.lastBk===today"),'last backup date recorded')
     shs('33_acct_data')
     n0=E("S.lifts.length")
@@ -41,7 +41,7 @@ with sync_playwright() as p:
     pg.set_input_files('#bkf',path);pg.wait_for_timeout(400);ok(E("!!BK&&!!document.querySelector('[data-a=bkGo]')"),'restore confirm shown');shs('34_restore_confirm')
     pg.click('[data-a=bkGo]');pg.wait_for_timeout(1500);ok(E("S.lifts.length")==n0,'restored %d sets'%E("S.lifts.length"))
     # invalid & old-format restore
-    E("bkLoad('hello')");ok(E("BK===null")and 'not an Overload backup' in E("$('#pill').textContent"),'invalid backup rejected')
+    E("bkLoad('hello')");ok(E("BK===null")and 'not an ORSO backup' in E("$('#pill').textContent"),'invalid backup rejected')
     old=json.dumps({'profile':{'name':'X','units':'metric'},'lifts':[{'d':'2026-11-01','ex':'Bench','w':80,'r':5}],'runs':[],'sleep':[]})
     E("t=>bkLoad(t)",old);ok(E("BK&&BK.n===1"),'old export format accepted')
     E("BK=null;SH=null;render()")

@@ -1,6 +1,6 @@
 {
-  "appId": "app.aqwa.ios",
-  "appName": "Aqwa",
+  "appId": "app.orso.ios",
+  "appName": "ORSO",
   "webDir": "../src/site",
   "backgroundColor": "#0e0f12",
   "ios": {
