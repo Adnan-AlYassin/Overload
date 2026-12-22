@@ -363,10 +363,11 @@ function syncWs(l){if(S.ws&&S.ws.d===l.d){const r=(S.ws.rows[l.ex]||[]).find(x=>
 function unWs(id){if(S.ws)Object.values(S.ws.rows).forEach(rr=>rr.forEach(r=>{if(String(r.id)===String(id))r.ok=0}))}
 
 /* ===== v26: motion. Screens still swap at once (so nothing waits); only transform and opacity animate on top. ===== */
-const NAV={cur:null,st:[],pos:{},tap:null,pend:null,an:[],els:[],wc:[],tid:0},EZ='cubic-bezier(.32,.72,0,1)',NAVMS=340;
+const NAV={cur:null,st:[],pos:{},tap:null,pend:null,drag:0,snap:{},an:[],els:[],wc:[],tid:0},EZ='cubic-bezier(.32,.72,0,1)',NAVMS=340;
+const BKS='.in>button.x:first-child,.ob>button.x:first-child,.th:first-child>button.x:first-child,.wbar>button.x,.obt>button.x';
 const calm=()=>typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NAVUP=['pick','wpick','swap','plates','d10'],NAVFADE=['welcome','intro','fin'];
-function navId(){if(!SH)return '';const k=SH.k;return k+'|'+(k==='onb'?ob.step:k==='day'?SH.d:k==='exd'||k==='lift'?SH.ex:k==='mu'?SH.m:k==='wPrev'?SH.id:k==='run'?(RUN&&RUN.state)||'':k==='tm'?(TM&&TM.state)||'':'')}
+function navId(){if(!SH)return '';const k=SH.k;return k+'|'+(k==='onb'?ob.step:k==='day'?SH.d:k==='exd'||k==='lift'?SH.ex:k==='mu'?SH.m:k==='wPrev'?SH.id:k==='qb'?(QB&&QB.s)||0:k==='run'?(RUN&&RUN.state)||'':k==='tm'?(TM&&TM.state)||'':'')}
 const navK=id=>id.split('|')[0],navRoot=id=>['','start','acct'].includes(navK(id));
 /* every piece is laid out and painted at its first position, and only then set moving (navGo): Safari starts the clock before it has painted a new page, which would skip the motion */
 function anim(el,kf,o){const a=el.animate(kf,{duration:NAVMS,easing:EZ,fill:'both',...o});a.pause();el.classList.add('gwl');NAV.wc.push(el);NAV.an.push(a);return a}
@@ -376,13 +377,13 @@ function noIds(el){el.setAttribute('aria-hidden','true');el.inert=true;el.queryS
 function navDim(par,z,a,b){const d=document.createElement('div');d.className='gwd';d.style.zIndex=z;par.append(d);NAV.els.push(d);return anim(d,[{opacity:a},{opacity:b}])}
 /* put everything back to rest */
 function navEnd(){clearTimeout(NAV.tid);const A=NAV.an,E=NAV.els;NAV.an=[];NAV.els=[];A.forEach(a=>{try{a.cancel()}catch(e){}});E.forEach(e=>e.remove());NAV.wc.forEach(e=>{e.classList.remove('gwl')});NAV.wc=[];const h=$('#sh');if(h)h.style.opacity='';const m=$('#m');if(m)m.style.transformOrigin=''}
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('button');if(!b){NAV.tap=null;return}NAV.tap={el:b,t:Date.now(),tab:!!b.dataset.tab,back:b.matches('.in>button.x:first-child,.th:first-child>button.x:first-child,.wbar>button.x,.obt>button.x,.dqx,[data-a=exBack],[data-a=d10Back]')}},true);
-function sheet(){const h=$('#sh'),id=navId(),from=NAV.cur;
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('button');if(!b){NAV.tap=null;return}NAV.tap={el:b,t:Date.now(),tab:!!b.dataset.tab,back:b.matches(BKS+',.dqx,[data-a=exBack],[data-a=d10Back]')}},true);
+function sheet(){const h=$('#sh'),id=navId(),from=NAV.cur;if(BKW&&id!==from)bkEnd();
 if(from===null||id===from||document.hidden||!h.animate){if(id!==from){navEnd();NAV.cur=id;NAV.st=id?[id]:[]}sheetDraw();popSync();return}
 if(navK(from)==='wedit')WX=null;if(navK(from)==='ws'){SM=null;XM=null;RPK=false;WSTOP=0}
-if(!NAV.pend){navEnd();const tap=NAV.tap&&Date.now()-NAV.tap.t<900?NAV.tap:{},p=NAV.pend={from,tap,tb:!$('#tb').hidden,g:null,src:null};NAV.tap=null;
+if(!NAV.pend){navEnd();const tap=NAV.tap&&Date.now()-NAV.tap.t<900?NAV.tap:{},p=NAV.pend={from,tap,tb:!$('#tb').hidden,g:null,src:null,drag:NAV.drag};NAV.tap=null;
 if(tap.el&&tap.el.isConnected&&tap.el.matches('.wkc,.tzb,.rnc,.bigst,.wk3,.go2'))p.src=navBox(tap.el,h);
-if(!h.hidden){NAV.pos[from]=h.scrollTop;const g=document.createElement('div'),n=h.firstElementChild;g.className=h.className+' gh';if(n){n.style.marginTop=-h.scrollTop+'px';g.append(n)}p.g=noIds(g)}
+if(!h.hidden){NAV.pos[from]=h.scrollTop;const g=document.createElement('div'),n=h.firstElementChild;g.className=h.className+' gh';if(n){n.style.marginTop=-h.scrollTop+'px';g.append(n)}p.g=noIds(g);NAV.snap[from]=g}
 queueMicrotask(navRun)}
 NAV.cur=id;sheetDraw();h.scrollTop=NAV.st.includes(id)?NAV.pos[id]||0:0;popSync()}
 /* where the words themselves sit (a title's box can be wider than its text) */
@@ -395,24 +396,53 @@ return{x:r.left,y:r.top,w:r.width,h:r.height,rad:parseFloat(c.borderTopLeftRadiu
 function navRun(){const p=NAV.pend;NAV.pend=null;if(!p)return;const h=$('#sh'),to=NAV.cur,from=p.from;if(to===from)return;
 const st=NAV.st,ix=st.lastIndexOf(to),{tap}=p;let kind;
 const fade=tap.tab||(navRoot(from)&&navRoot(to))||NAVFADE.includes(navK(from))||NAVFADE.includes(navK(to))||(navK(from)===navK(to)&&['run','tm'].includes(navK(to)));
-const back=!fade&&(to===''||ix>=0||tap.back);
-if(to==='')NAV.st=[];else if(fade&&navRoot(to))NAV.st=[to];else if(ix>=0)NAV.st=st.slice(0,ix+1);else if(back||(fade&&st.length))NAV.st=[...st.slice(0,-1),to];else st.push(to);
-try{const m=$('#m'),rtl=LANG()==='ar'?-1:1,up=NAVUP.includes(navK(back?from:to))&&!NAVUP.includes(navK(back?to:from));
+const dg=calm()?0:p.drag||0,back=!!dg||(!fade&&(to===''||ix>=0||tap.back));
+if(to==='')NAV.st=[];else if(fade&&!dg&&navRoot(to))NAV.st=[to];else if(ix>=0)NAV.st=st.slice(0,ix+1);else if(back||(fade&&st.length))NAV.st=[...st.slice(0,-1),to];else st.push(to);
+for(const k in NAV.snap)if(!NAV.st.includes(k))delete NAV.snap[k];
+try{const m=$('#m'),rtl=LANG()==='ar'?-1:1,up=!dg&&NAVUP.includes(navK(back?from:to))&&!NAVUP.includes(navK(back?to:from));
 if(p.g){p.g.style.zIndex=back||fade?11:9;document.body.append(p.g);NAV.els.push(p.g)}
 const nw=to===''?m:h,old=p.g||m;m.style.transformOrigin='50% '+(scrollY+innerHeight/2)+'px';
-if(calm())kind='calm';else if(fade)kind='fade';else if(!back&&p.src&&['tLift','tRun','rMode','wPrev','ws','run','tm'].includes(navK(to)))kind='grow';
+if(calm())kind='calm';else if(dg)kind='slide';else if(fade)kind='fade';else if(!back&&p.src&&['tLift','tRun','rMode','wPrev','ws','run','tm'].includes(navK(to)))kind='grow';
 else if(back&&['tLift','tRun','rMode','wPrev'].includes(navK(from))){const q=to===''?m:h,k=navK(from),el=q.querySelector(k==='wPrev'?'[data-wp="'+from.slice(6)+'"]':'[data-a='+k+']'),r=el&&el.getBoundingClientRect();if(r&&r.width&&r.top>=0&&r.bottom<=innerHeight-20){kind='shrink';p.src=navBox(el,h)}}
 if(!kind)kind=up?'up':'slide';
 let main;
 if(kind==='calm'||kind==='fade'){const o={duration:kind==='calm'?150:220,easing:'ease-out'};main=p.g?anim(p.g,[{opacity:1},{opacity:0}],o):anim(nw,[{opacity:0},{opacity:1}],o)}
 else if(kind==='grow'||kind==='shrink')main=navGrow(p,h,kind==='shrink',old,nw);
 else{const ax=up?v=>`translate3d(0,${v}%,0)`:v=>`translate3d(${v*rtl}%,0,0)`,rest='translate3d(0,0,0)',under=up?rest:ax(-28);
-if(back){main=anim(old,[{transform:rest},{transform:ax(100)}]);anim(nw,[{transform:under},{transform:rest}]);navDim(document.body,10,.5,0)}
+if(back){const o=dg?{duration:Math.round(160+140*(1-dg)),easing:'cubic-bezier(.2,.7,.3,1)'}:{};main=anim(old,[{transform:ax(100*dg)},{transform:ax(100)}],o);anim(nw,[{transform:dg?ax(-28*(1-dg)):under},{transform:rest}],o);const v=navDim(document.body,10,.5*(1-dg),0);if(dg)v.effect.updateTiming(o)}
 else{main=anim(nw,[{transform:ax(100)},{transform:rest}]);anim(old,[{transform:rest},{transform:under}]);navDim(document.body,9,0,.5);navStagger(h)}
 /* fixed bars inside a scrolled page would shift while it moves */
 if(nw===h&&h.scrollTop)h.querySelectorAll('.stk,.rbar').forEach(b=>anim(b,[{transform:`translateY(${h.scrollTop}px)`},{transform:`translateY(${h.scrollTop}px)`}],{easing:'linear'}))}
 const tb=$('#tb');if(tb&&kind!=='calm'){if(p.tb&&tb.hidden){const c=noIds(tb.cloneNode(true));c.removeAttribute('id');c.hidden=false;c.style.pointerEvents='none';document.body.append(c);NAV.els.push(c);anim(c,[{transform:'none',opacity:1},{transform:'translateY(60%)',opacity:0}],{duration:200})}else if(!p.tb&&!tb.hidden)anim(tb,[{transform:'translateY(60%)',opacity:0},{transform:'none',opacity:1}],{duration:260})}
 main.onfinish=()=>{if(NAV.an.includes(main))navEnd()};NAV.tid=setTimeout(navEnd,NAVMS+700);navGo()}catch(e){navEnd()}}
+/* ----- swipe from the edge to go back (left edge, or right edge in Arabic): the page follows the finger, and letting go presses its own Back or Close button ----- */
+let BKW=null;
+/* the page's back button, if going back is allowed right now */
+function bkBtn(){const h=$('#sh');if(!SH||!h||h.hidden||POP||document.querySelector('.md.on,.ps,.dlg,#cele'))return null;const k=SH.k;if(k==='d10'||k==='intro'||k==='welcome')return null;const b=h.querySelector(BKS);return b&&b.getBoundingClientRect().height?b:null}
+/* an edited workout is never thrown away by a swipe */
+function bkDirty(){if(!SH||SH.k!=='wedit'||!WE)return false;const o=WE.isNew?null:S.wk.find(x=>x.id===WE.id),f=x=>JSON.stringify([x.name||'',x.ex||[],x.sets||{},x.lk||{}]);return o?f(o)!==f(WE):!!(WE.ex.length||(WE.name||'').trim())}
+/* what lies under the page: Home, or a picture of the page before */
+function bkUnder(b){if(b.dataset.a==='close'||b.dataset.a==='sDone')return $('#m');const st=NAV.st,s=st.length>1?NAV.snap[st[st.length-2]]:null;if(!s)return st.length>1?null:$('#m');s.querySelectorAll('.gvh').forEach(e=>e.classList.remove('gvh'));s.classList.remove('gwl');s.style.zIndex=9;s.style.opacity='';document.body.append(s);return s}
+function bkPut(){const w=BKW,f=w.f,g=w.sg;w.h.style.transform=`translate3d(${f*100*g}%,0,0)`;if(w.u)w.u.style.transform=`translate3d(${-28*(1-f)*g}%,0,0)`;w.d.style.opacity=.5*(1-f)}
+function bkOn(){const w=BKW;navEnd();w.h=$('#sh');w.on=true;w.id=NAV.cur;w.u=bkUnder(w.b);w.home=w.u===$('#m');if(w.home)w.u.style.transformOrigin='50% '+(scrollY+innerHeight/2)+'px';const d=w.d=document.createElement('div');d.className='gwd';d.style.zIndex=9;document.body.append(d);const y=w.h.scrollTop;
+/* bars fixed to the screen hang on to the page while it moves */
+w.bars=y&&w.h.animate?[...w.h.querySelectorAll('.stk,.rbar')].map(e=>{const a=e.animate([{transform:`translateY(${y}px)`},{transform:`translateY(${y}px)`}],{duration:1,fill:'both'});a.pause();return a}):[];
+if(document.activeElement&&w.h.contains(document.activeElement))document.activeElement.blur()}
+function bkEnd(){const w=BKW;BKW=null;if(!w||!w.on)return;clearTimeout(w.t);(w.an||[]).forEach(a=>a.cancel());w.bars.forEach(a=>a.cancel());w.h.style.transform='';if(w.u){w.u.style.transform='';if(w.home)w.u.style.transformOrigin='';else w.u.remove()}w.d.remove()}
+/* not far enough: the page settles back */
+function bkBack(){const w=BKW,o={duration:200,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'},g=w.sg,f=w.f;w.end=true;w.an=[w.h.animate([{transform:`translate3d(${f*100*g}%,0,0)`},{transform:'translate3d(0,0,0)'}],o),w.d.animate([{opacity:.5*(1-f)},{opacity:.5}],o)];if(w.u)w.an.push(w.u.animate([{transform:`translate3d(${-28*(1-f)*g}%,0,0)`},{transform:`translate3d(${-28*g}%,0,0)`}],o));w.t=setTimeout(()=>{if(BKW===w)bkEnd()},210)}
+document.addEventListener('touchstart',ev=>{if(BKW){if(BKW.on&&!BKW.end){bkBack();return}bkEnd()}
+if(ev.touches.length!==1)return;const t=ev.touches[0],sg=LANG()==='ar'?-1:1,x=sg>0?t.clientX:innerWidth-t.clientX;if(x>32)return;const el=ev.target;if(el.closest&&el.closest('input[type=range],#tb'))return;const b=bkBtn();if(!b)return;
+BKW={b,sg,x:t.clientX,y:t.clientY,f:0,on:false,lx:t.clientX,lt:ev.timeStamp,v:0};
+/* in a Safari tab, keep Safari's own edge swipe from leaving the app */
+if(x<14&&ev.cancelable&&!navigator.standalone&&!(el.closest&&el.closest('button,input,textarea,a')))ev.preventDefault()},{passive:false});
+document.addEventListener('touchmove',ev=>{const w=BKW;if(!w||w.end)return;const t=ev.touches[0],dx=(t.clientX-w.x)*w.sg,dy=t.clientY-w.y;
+if(!w.on){if(Math.abs(dy)>8&&Math.abs(dy)>=Math.abs(dx)||dx<-8){BKW=null;return}if(dx<6)return;if(!w.b.isConnected){BKW=null;return}if(bkDirty()){BKW=null;toast('Save your changes or tap Cancel.');return}if(ev.cancelable)ev.preventDefault();w.x=t.clientX;w.lx=t.clientX;w.lt=ev.timeStamp;if(calm())w.calm=w.on=true;else bkOn();SWP=null;return}
+if(ev.cancelable)ev.preventDefault();const dt=ev.timeStamp-w.lt;if(dt>0){w.v=w.v*.4+.6*(t.clientX-w.lx)*w.sg/dt;w.lx=t.clientX;w.lt=ev.timeStamp}w.f=Math.max(0,Math.min(1,dx/innerWidth));if(!w.calm)bkPut()},{passive:false});
+document.addEventListener('touchend',ev=>{const w=BKW;if(!w||w.end)return;if(!w.on){BKW=null;return}if(ev.timeStamp-w.lt>90)w.v=0;const go=w.v>-.1&&(w.f>.38||(w.v>.35&&w.f>.05)),b=w.b.isConnected?w.b:bkBtn();
+if(w.calm){BKW=null;if(go&&b)b.click();return}
+if(!go||!b||NAV.cur!==w.id){bkBack();return}const f=Math.min(.98,w.f);bkEnd();NAV.drag=f;try{b.click()}finally{NAV.drag=0}});
+document.addEventListener('touchcancel',()=>{const w=BKW;if(!w||w.end)return;if(w.on&&!w.calm)bkBack();else BKW=null});
 /* cards settle in, one just after the other */
 function navStagger(root){const L=[],vh=innerHeight;for(const c of root.querySelectorAll('.in>*')){if(c.matches('.tz,.pxl'))L.push(...c.children);else L.push(c)}let i=0;for(const c of L){if(i>5)break;if(c.matches('.x,.th,.wbar,.obt'))continue;const r=c.getBoundingClientRect();if(!r.height||r.top>vh)continue;const s=getComputedStyle(c);if(s.position==='fixed')continue;const b=s.transform==='none'?'':' '+s.transform;const w=20+i++*18,z={opacity:0,transform:'translateY(10px)'+b},n=w+190;anim(c,[z,{...z,offset:w/n,easing:'ease-out'},{opacity:1,transform:'translateY(0)'+b}],{duration:n,easing:'linear'})}}
 /* the tapped card opens into the page (or the page closes back into it): four rounded clips slide apart, so nothing stretches */
