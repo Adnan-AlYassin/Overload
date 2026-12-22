@@ -73,7 +73,7 @@ with sync_playwright() as p:
     pg.click('[data-a=rskip]')
     pg.click(f'[data-sm="{e0}|{ids[0]}"]');pg.click(f'[data-sty="{e0}|{ids[0]}|W"]');ok(E("e=>ws().rows[e][0].t",e0)=='' ,'cannot change type of a done set')
     k3=E("e=>ws().rows[e].at(-1).id",e0);pg.click(f'[data-sm="{e0}|{k3}"]');pg.click(f'[data-sty="{e0}|{k3}|F"]');ok(E("e=>ws().rows[e].at(-1).t",e0)=='F','set type menu sets Failure')
-    pg.click(f'[data-xm="{e0}"]');ok(E("!!document.querySelector('.xmn')"),'exercise menu opens');pg.click(f'[data-xm="{e0}"]')
+    pg.click(f'[data-xm="{e0}"]');ok(E("!!document.querySelector('.xmn')"),'exercise menu opens');pg.wait_for_timeout(400);pg.mouse.click(190,90);pg.wait_for_timeout(500);ok(not E("!!document.querySelector('.xmn')"),'tap outside closes the menu')
     # superset link e0 -> e1, then log set in e0 -> no rest
     pg.click(f'[data-xm="{e0}"]');pg.click(f'[data-lk="{e0}"]');pg.wait_for_timeout(200);ok(E("e=>ws().lk[e]",e0)==True,'superset linked')
     pg.click(f'[data-as="{e0}"]');rid=E("e=>ws().rows[e].at(-1).id",e0)

@@ -146,7 +146,7 @@ def run(p, tag, W, H, lang):
     pg.click('[data-a=d10X]'); pg.wait_for_timeout(80)
     ok(E("SH.k")=='day' and E("SH.d")==D1, f'{k}: closing returns to the day page')
     E(f"SH={{k:'day',d:'{D2}',arm:''}};sheet()")
-    ok(not E("!!document.querySelector('[data-dmn=\"j\"]')"), f'{k}: two days ago: Daily 10 card is read-only')
+    pg.wait_for_timeout(600); ok(not E("!!document.querySelector('[data-dmn=\"j\"]')"), f'{k}: two days ago: Daily 10 card is read-only')
     # ---- not enough data
     E("S.jr={};S.jm={};S.sleep=[];save();SH={k:'jr'};sheet()")
     lk = txt('.dfi'); ok(('Insights unlock after 6 more days' in lk) if not AR else ('التحليلات هتفتح بعد 6 أيام كمان' in lk), f'{k}: insight locked message {lk!r}')
@@ -210,7 +210,7 @@ def run(p, tag, W, H, lang):
     ok(E("document.querySelectorAll('.dlg button').length")==3, f'{k}: Update workout, Save as new, Cancel')
     ovf('popup'); shot('15_popup')
     pg.click('[data-a=wkDupX]'); pg.wait_for_timeout(80)
-    ok(not E("!!document.querySelector('.dlg')") and E("S.wk.length")==1 and E("S.wk[0].ex.length")==2, f'{k}: Cancel closes the popup and changes nothing')
+    pg.wait_for_timeout(600); ok(not E("!!document.querySelector('.dlg')") and E("S.wk.length")==1 and E("S.wk[0].ex.length")==2, f'{k}: Cancel closes the popup and changes nothing')
     pg.click('[data-a=wkSave]'); pg.click('[data-a=wkUpd]'); pg.wait_for_timeout(150)
     w = E("S.wk.find(x=>x.name==='Upper body')")
     ok(E("S.wk.length")==1 and w['ex']==['Barbell Bench Press','Overhead Press','Back Squat'] and w['lk']=={'Overhead Press':True} and w['id']=='w1', f'{k}: Update workout overwrites exercises, sets and supersets {w}')
