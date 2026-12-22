@@ -82,7 +82,7 @@ def run(p, tag, W, H, lang):
     ok(E("[...document.querySelectorAll('.dch')].every(h=>{const a=h.querySelector('div').getBoundingClientRect(),b=h.querySelector('.dsh').getBoundingClientRect();return a.right<=b.left+1||b.right<=a.left+1})"), f'{k}: Share does not overlap the title')
     for q in pg.query_selector_all('.dsh'): q.click()
     pg.wait_for_timeout(200); sc = E("SC")
-    ok([x['fn'] for x in sc] == ['aqwa-workout.png', 'aqwa-run.png'], f'{k}: makes the workout card and the run card')
+    ok([x['fn'] for x in sc] == ['orso-workout.png', 'orso-run.png'], f'{k}: makes the workout card and the run card')
     import base64
     for x in sc: open(os.path.join(OUT, f"6_{x['fn'][:-4]}_{k}.png"), 'wb').write(base64.b64decode(x['u'].split(',')[1]))
     # past workout without a duration, manual run without seconds or route

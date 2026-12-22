@@ -39,6 +39,6 @@ with sync_playwright() as p:
     # images load
     E("SH=null;S.in=true;save();render()");pg.wait_for_timeout(800)
     ok(E("[...document.querySelectorAll('.bfig img')].every(i=>i.complete&&i.naturalWidth>0)"),'body images load from files')
-    sw=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','site','sw.js')).read();ok('img/b-base.webp' in sw and "overload-v" in sw,'service worker precaches body images')
+    sw=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','site','sw.js')).read();ok('img/b-base.webp' in sw and "orso-v" in sw,'service worker precaches body images')
     b.close()
 print('\n'.join(LOG));print('ERRORS',ERR[:5]);print('PASS',sum(x.startswith('PASS') for x in LOG),'FAIL',sum(x.startswith('FAIL') for x in LOG))

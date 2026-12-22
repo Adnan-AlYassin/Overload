@@ -1,8 +1,21 @@
-# Aqwa (أقوى) — notes for Claude Code
+# ORSO (أورسو) — notes for Claude Code
 
-Aqwa is a fitness app (lifting, running, sleep, cycle tracking) built by Adnan in Alexandria, Egypt.
+ORSO is a fitness app (lifting, running, sleep, cycle tracking) built by Adnan in Alexandria, Egypt.
 It is a single-file web app (PWA) hosted on GitHub Pages at https://adnan-alyassin.github.io/Overload/.
 The plan is to launch it on the App Store and Google Play.
+It was called **Aqwa (أقوى)** until v28. The folder, the GitHub repo (`Overload`) and some internal code names still use old names. That is fine: users never see them.
+
+## Brand (v28)
+
+- Name: **ORSO** in English, always capitals. **أورسو** inside Arabic sentences. The logo stays in English in both languages. Orso is Italian for bear.
+- Guide and all assets: `brand/` (open `brand/index.html`). Never edit those files by hand. They come from `src/art/orso.py` (logo, icons, splash) and `src/art/orso_kit.py <screens folder>` (store pictures, social, guide).
+- Logo: slanted, straight-cut letters, only the S is red (three slashes). Every letter has a soft fade with light from the top right (Adnan chose "2A"): red `#ff6a5a` → `#e5383b` → `#96191e`, white `#ffffff` → `#f3f4f6` → `#b4bac5`. The numbers live in `src/art/orso.py` (`FADE`) and `src/app_v9.js` (`LGF`); keep them the same. One-colour versions and the small icon stay flat. The icon is the O cut by three claw marks. Under 50 px use the small version (two cuts).
+- **Never** draw a bear, a bear face or a paw (it looks childish, and a US clothing brand owns a bear face). Never use the red S alone (too close to Suzuki). Never type the logo in a font.
+- Colours: Night `#0e0f12`, Card `#17191e`, Raised `#22252c`, Line `#323640`, Chalk `#f3f4f6`, Steel `#8a909c`, ORSO Red `#e5383b`. Plate colours are for data only.
+- Taglines (Adnan has not picked one yet): "Quietly strong." / "قوي من غير دوشة.", "Strength, every day." / "كل يوم أقوى.", "Built heavy." / "اتبني على التقيل."
+- "وترجع أقوى" in `ar_dict.js` means "come back stronger". It is not the old name. Leave it.
+- Backups made as Overload or Aqwa must always restore (`app` is `overload`, `aqwa` or `orso`). Tests: `tests/t21.py`.
+- On iPhone, a Home Screen icon added before v28 keeps the old name and picture. **Deleting that icon deletes its data.** Users must back up first, then re-add and restore, or just keep the old icon.
 
 ## Working with Adnan
 
@@ -16,7 +29,7 @@ The plan is to launch it on the App Store and Google Play.
 
 ## How the app is built
 
-- Live files (repo root): `index.html`, `sw.js`, `manifest.webmanifest`, `img/`, icons. **These are generated. Do not edit them by hand.**
+- Live files (repo root): `index.html`, `sw.js`, `manifest.webmanifest`, `img/`, icons (from `brand/icons/web`). **These are generated. Do not edit them by hand.**
 - Source lives in `src/`. Read `src/README.md` for build, test and release steps.
 - `src/app_v9.js` holds all logic and screens:
   - `main()` renders Home into `#m`
@@ -46,7 +59,7 @@ The plan is to launch it on the App Store and Google Play.
 - GPS runs (v24): a Kalman filter (`gkFeed`) weights every reading by its accuracy and uses the GPS-reported speed when it is good; at Finish a smoother (`gkFinal`) recomputes the distance. Readings are only refused above 150 m accuracy. Gaps (phone locked, in a pocket, signal lost) are joined in a straight line and the clock keeps counting; only Pause starts a new segment. Tests: `tests/t16.py` (true-distance tracks, before vs after).
 - Saved runs keep km to the metre (not 0.1 km), so pace is right.
 - Workout share card (`sumCard`): lists every exercise with its own set count, wraps long names to two lines (never cuts letters), shows the top 5 by sets plus "+N more", shows Heaviest lift when there are no PRs, and uses the Prime 3D barbell. Labels follow the app language; exercise and workout names stay as typed. Tests: `tests/t17.py`.
-- First launch (v25): the welcome screen shows only the AQWA logo, the barbell and GET STARTED. Then 4 intro screens (Smart targets, Prime score, Lift and run, Daily 10; list in `INS`), then setup. Only for people without a profile. A phone that never opened the app starts in the phone's language; the switch sits on the intro screens. The name screen has a quiet "Restore from backup" that goes straight to Home.
+- First launch (v25): the welcome screen shows only the ORSO logo, the barbell and GET STARTED. Then 4 intro screens (Smart targets, Prime score, Lift and run, Daily 10; list in `INS`), then setup. Only for people without a profile. A phone that never opened the app starts in the phone's language; the switch sits on the intro screens. The name screen has a quiet "Restore from backup" that goes straight to Home.
 - Training history (v25): every past workout and run on the day page has a Share button that makes the same cards as after training (`dayShare`). A workout without a saved duration shows Exercises instead of Duration. Tests: `tests/t18.py`.
 - Motion (v26): `sheet()` still swaps the page at once; `navRun` animates on top using a "ghost" of the old page (only transform and opacity). Pages slide (mirrored in Arabic), tabs fade, pickers and menus come up from the bottom, Lift cards grow into the page. Menus drawn inside a page (`.xmn .smn .dmm .wsp .rpk .dlg`) are lifted into a bottom sheet by `popSync`. Animations start paused and play only after Safari has painted (`navGo`), otherwise Safari skips the motion. Never set inline styles on page elements while animating (use classes): Safari rewrites the `style` text and `h1[style*=...]` rules stop matching. Tests: `tests/t19.py`. Check real motion in the iOS Simulator, not only in Playwright.
 - Swipe back (v27): from the left edge (right edge in Arabic) the page follows the finger and letting go clicks the page's own Back/Close button (`BKW`, `bkBtn`). Off in Daily 10 questions, the intro, while a popup is open, and in a workout editor with unsaved changes. Tests: `tests/t20.py`.
@@ -60,8 +73,8 @@ The plan is to launch it on the App Store and Google Play.
 ## Open items for launch
 
 - **Remind Adnan:** he needs to decide the publisher name and the support/privacy contact email, then build the privacy policy and support pages.
-- Trademark check for "Aqwa" with an Egyptian lawyer (the AGWA fitness marketplace in the Gulf is a possible conflict).
-- Custom domain (for example aqwa.app). Moving domains loses localStorage, so users need backup → restore.
+- Trademark check for "ORSO" with an Egyptian lawyer. No fitness app with this name was found, but Orso Activewear, Orso Team Sport and some US clothing marks exist, so clothing is the risky area.
+- Custom domain (orso.app, orso.com, getorso.com and orsofit.com are taken; orsoapp.com, trainorso.com and orsofitness.com looked free in December 2026). Moving domains loses localStorage, so users need backup → restore.
 - App Store and Google Play wrapping (likely Capacitor). Needs Xcode on Adnan's Mac, a $99/yr Apple developer account and a $25 Google Play account.
 - Later: Arabic for the run share card and voice cues (the workout card is done).
-- Outdated test checks (not app bugs): t2 "cannot change type of a done set", t4 "invalid backup rejected", t5 "service worker precaches body images".
+- Outdated test check (not an app bug): t2 "cannot change type of a done set".
