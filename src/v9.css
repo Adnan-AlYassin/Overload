@@ -465,3 +465,24 @@ button:active{transform:scale(.97)}
 .gwl{will-change:transform,opacity}.gvh{visibility:hidden!important}
 /* Arabic page titles: keep the Latin face, add an Arabic one */
 [dir=rtl] h1:not(.tzt){font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif!important}
+/* ----- v29 ----- */
+/* Home header: only the date, in the display face */
+.hdt{font-family:"Big Shoulders Display","Arial Narrow",sans-serif!important;font-weight:800;font-size:32px;line-height:1;letter-spacing:.02em;text-transform:uppercase;margin:0;color:var(--ink)}
+[dir=rtl] .hdt,[dir=rtl] h1.hdt:not(.tzt){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:700;font-size:26px;line-height:1.3;letter-spacing:0;text-transform:none}
+/* live bar: a run, walk or lift that keeps going while you browse */
+.lvb{position:fixed;top:0;left:0;right:0;z-index:14;background:rgba(14,15,18,.985);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 18px 0}
+.lvb[hidden]{display:none}
+.lvb>div{max-width:520px;margin:0 auto}
+.lvb button{display:block;width:100%;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;font:600 15px "DM Sans","IBM Plex Sans Arabic",sans-serif}
+.lvb button+button{border-top:1px solid var(--line)}
+.lvi{display:flex;align-items:center;gap:10px;height:43px;text-align:start}
+.lvi>i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);animation:lvp 1.6s ease-in-out infinite}
+.pz .lvi>i{background:var(--mut);animation:none}
+.lvi b{font-weight:700}.lvi small{color:var(--mut);font-size:13px;font-weight:500}
+.lvv,.lvt{font-variant-numeric:tabular-nums}
+.lvt{margin-inline-start:auto}.pz .lvt{color:var(--mut)}
+@keyframes lvp{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.lvi>i{animation:none}}
+body.lv{--lvh:44px}body.lv:has(.lvb button+button){--lvh:89px}
+body.lv #m{padding-top:calc(18px + var(--lvh) + env(safe-area-inset-top,0px))}
+body.lv .sheet{padding-top:calc(18px + var(--lvh) + env(safe-area-inset-top,0px))}
