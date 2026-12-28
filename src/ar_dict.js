@@ -158,3 +158,12 @@ AR_RX.unshift([/^Still collecting: (.+)\.$/,m=>{const it=[...m[1].matchAll(/(.+?
 Object.assign(AR_DICT,{'Heaviest lift':'أتقل وزن','+# more':'و# كمان','Workout complete':'التمرين خلص'});
 Object.assign(AR_DICT,{'GET STARTED':'يلا نبدأ','sets':'مجموعة','Last time':'المرة اللي فاتت','Beat it with':'اكسرها بـ','10 questions in 10 seconds':'10 أسئلة في 10 ثواني','Restore from backup':'رجّع بياناتك من نسخة'});
 Object.assign(AR_DICT,{'Set type':'نوع المجموعة'});
+/* v29 */
+Object.assign(AR_DICT,{
+'Strong session. There’s more in the tank.':'تمرينة جامدة. ولسه عندك طاقة.','Solid work. Keep the rest of today easy.':'شغل حلو. خفّف باقي اليوم.','Big effort. Now eat, sleep, recover.':'مجهود كبير. كُل كويس ونام وارتاح.',
+'Every muscle, from sorest to freshest. Estimated from your lifts, runs and walks.':'كل عضلاتك، من الأكتر إرهاقاً للأكتر راحة. تقدير من تمارينك وجريك ومشيك.',
+'This is an estimate from your lifts, runs and walks, not a measurement. Sharp or joint pain isn’t soreness. Stop and get it checked.':'ده تقدير من تمارينك وجريك ومشيك، مش قياس. الوجع الحاد أو وجع المفاصل مش إرهاق عضلات. وقّف واكشف.',
+'You can browse ORSO while you run. On iPhone, tracking stops if you switch apps or lock the phone.':'تقدر تتفرج على باقي أورسو وانت بتجري. على الآيفون التتبع بيقف لو فتحت تطبيق تاني أو قفلت الموبايل.',
+'Load comes from your lifts and runs.':'الحمل بيتحسب من تمارينك وجريك.','Runs and walks':'الجري والمشي','Walk':'مشي','Lift':'حديد','In progress':'شغال دلوقتي','Outdoor walk':'مشي برّه','Outdoor run':'جري برّه'});
+AR_RX.unshift([/^(\d+ sets in 4 days · )(\d+) (?:runs or walks|run or walk) · (.+)$/,m=>{const a=T(m[1]+m[3]);return a.replace(' · ',' · '+(m[2]==='1'?'جرية أو مشية':m[2]+' جري أو مشي')+' · ')}]);
+AR_RX.unshift([/^about (\d+) h$/,m=>'حوالي '+m[1]+' ساعة'],[/^(\d+ sets in 4 days · .+ · )about (\d+) h to fresh$/,m=>{const a=T(m[1]+'fresh now'),i=a.lastIndexOf(' · ');return a.slice(0,i)+' · ترتاح بعد حوالي '+m[2]+' ساعة'}]);
