@@ -35,7 +35,8 @@ ok(all(os.path.exists(os.path.join(SITE, i['src'])) for i in man['icons']), 'eve
 ok("'orso-v" in sw and all(os.path.exists(os.path.join(SITE, x)) for x in re.findall(r'"\./([^"]+)"', sw)), 'every offline file exists')
 h = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
 ok("localStorage.getItem('pr1')" in h and "localStorage.setItem('pr1'" in h, 'storage key is still pr1')
-rest = [m for m in re.findall(r'.{12}aqwa.{12}', h, re.I)]; ok(len(rest) == 1 and "j.app==='aqwa'" in rest[0], 'only leftover is accepting old backup files')
+rest = [m for m in re.findall(r'.{12}aqwa.{12}', h.replace("NP('AqwaLive')", ''), re.I)]  # AqwaLive: internal iPhone plugin name
+ok(len(rest) == 1 and "j.app==='aqwa'" in rest[0], 'only leftover is accepting old backup files')
 dic = open(os.path.join(HERE, '..', 'ar_dict.js'), encoding='utf-8').read(); app = open(os.path.join(HERE, '..', 'app_v9.js'), encoding='utf-8').read()
 ok(dic.count('وترجع أقوى') == 2, 'the ordinary word "stronger" was kept')
 for l in LOG: print(l)
