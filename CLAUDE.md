@@ -1,21 +1,23 @@
-# ORSO (أورسو) — notes for Claude Code
+# STRENZ (سترينز) — notes for Claude Code
 
-ORSO is a fitness app (lifting, running, sleep, cycle tracking) built by Adnan in Alexandria, Egypt.
+STRENZ is a fitness app (lifting, running, sleep, cycle tracking) built by Adnan in Alexandria, Egypt.
 It is a single-file web app (PWA) hosted on GitHub Pages at https://adnan-alyassin.github.io/Overload/.
 The plan is to launch it on the App Store and Google Play.
-It was called **Aqwa (أقوى)** until v28. The folder, the GitHub repo (`Overload`) and some internal code names still use old names. That is fine: users never see them.
+It was called **Aqwa (أقوى)** until v28 and **ORSO** in v28 and v29. The folder, the GitHub repo (`Overload`) and some internal code names still use old names. That is fine: users never see them.
 
-## Brand (v28)
+## Brand (v30)
 
-- Name: **ORSO** in English, always capitals. **أورسو** inside Arabic sentences. The logo stays in English in both languages. Orso is Italian for bear.
-- Guide and all assets: `brand/` (open `brand/index.html`). Never edit those files by hand. They come from `src/art/orso.py` (logo, icons, splash) and `src/art/orso_kit.py <screens folder>` (store pictures, social, guide).
-- Logo: slanted, straight-cut letters, only the S is red (three slashes). Every letter has a soft fade with light from the top right (Adnan chose "2A"): red `#ff6a5a` → `#e5383b` → `#96191e`, white `#ffffff` → `#f3f4f6` → `#b4bac5`. The numbers live in `src/art/orso.py` (`FADE`) and `src/app_v9.js` (`LGF`); keep them the same. One-colour versions and the small icon stay flat. The icon is the O cut by three claw marks. Under 50 px use the small version (two cuts).
-- **Never** draw a bear, a bear face or a paw (it looks childish, and a US clothing brand owns a bear face). Never use the red S alone (too close to Suzuki). Never type the logo in a font.
-- Colours: Night `#0e0f12`, Card `#17191e`, Raised `#22252c`, Line `#323640`, Chalk `#f3f4f6`, Steel `#8a909c`, ORSO Red `#e5383b`. Plate colours are for data only.
+- Name: **STRENZ** in English, always capitals. **سترينز** inside Arabic sentences. The logo stays in English in both languages. Adnan's decision is final; do not suggest other names.
+- Guide and all assets: `brand/` (open `brand/index.html`). Never edit those files by hand. They come from `src/art/strenz.py` (logo, icons, splash) and `src/art/strenz_kit.py` (store pictures, social, guide; it takes its own app pictures, so run `build.py` first and run it again when screens change).
+- Logo: slanted, straight-cut letters, only the Z is red, torn into three slashes. Every letter has a soft fade with light from the top right: red `#ff6a5a` → `#e5383b` → `#96191e`, white `#ffffff` → `#f3f4f6` → `#b4bac5`. The numbers live in `src/art/strenz.py` (`FADE`) and `src/app_v9.js` (`LGF`); keep them the same. One-colour versions and the small icon stay flat. The icon is the torn red Z. Under 50 px use the small version (wider cuts).
+- Welcome screen (v30): contour lines (`WLT`) and a red diagonal stripe behind the logo and barbell (`welBg`). Adnan loves this background.
+- **Never** draw a mascot or animal. Never type the logo in a font.
+- Colours: Night `#0e0f12`, Card `#17191e`, Raised `#22252c`, Line `#323640`, Chalk `#f3f4f6`, Steel `#8a909c`, STRENZ Red `#e5383b`. Plate colours are for data only.
+- Approved next (not built yet): ivory light mode (colours only, dark mode unchanged) and new Home, Muscles and Sleep layouts. The lift screen, the Daily 10 tile and the bottom bar must stay exactly as they are. Mockups: `~/Downloads/STRENZ/7 Final`.
 - Taglines (Adnan has not picked one yet): "Quietly strong." / "قوي من غير دوشة.", "Strength, every day." / "كل يوم أقوى.", "Built heavy." / "اتبني على التقيل."
 - "وترجع أقوى" in `ar_dict.js` means "come back stronger". It is not the old name. Leave it.
-- Backups made as Overload or Aqwa must always restore (`app` is `overload`, `aqwa` or `orso`). Tests: `tests/t21.py`.
-- On iPhone, a Home Screen icon added before v28 keeps the old name and picture. **Deleting that icon deletes its data.** Users must back up first, then re-add and restore, or just keep the old icon.
+- Backups made as Overload, Aqwa or ORSO must always restore (`app` is `overload`, `aqwa`, `orso` or `strenz`). Tests: `tests/t21.py`.
+- On iPhone, a Home Screen icon keeps the name and picture it was added with. **Deleting that icon deletes its data.** Users must back up first, then re-add and restore, or just keep the old icon.
 
 ## Working with Adnan
 
@@ -59,7 +61,7 @@ It was called **Aqwa (أقوى)** until v28. The folder, the GitHub repo (`Overl
 - GPS runs (v24): a Kalman filter (`gkFeed`) weights every reading by its accuracy and uses the GPS-reported speed when it is good; at Finish a smoother (`gkFinal`) recomputes the distance. Readings are only refused above 150 m accuracy. Gaps (phone locked, in a pocket, signal lost) are joined in a straight line and the clock keeps counting; only Pause starts a new segment. Tests: `tests/t16.py` (true-distance tracks, before vs after).
 - Saved runs keep km to the metre (not 0.1 km), so pace is right.
 - Workout share card (`sumCard`): lists every exercise with its own set count, wraps long names to two lines (never cuts letters), shows the top 5 by sets plus "+N more", shows Heaviest lift when there are no PRs, and uses the Prime 3D barbell. Labels follow the app language; exercise and workout names stay as typed. Tests: `tests/t17.py`.
-- First launch (v25): the welcome screen shows only the ORSO logo, the barbell and GET STARTED. Then 4 intro screens (Smart targets, Prime score, Lift and run, Daily 10; list in `INS`), then setup. Only for people without a profile. A phone that never opened the app starts in the phone's language; the switch sits on the intro screens. The name screen has a quiet "Restore from backup" that goes straight to Home.
+- First launch (v25): the welcome screen shows only the STRENZ logo, the barbell and GET STARTED. Then 4 intro screens (Smart targets, Prime score, Lift and run, Daily 10; list in `INS`), then setup. Only for people without a profile. A phone that never opened the app starts in the phone's language; the switch sits on the intro screens. The name screen has a quiet "Restore from backup" that goes straight to Home.
 - Training history (v25): every past workout and run on the day page has a Share button that makes the same cards as after training (`dayShare`). A workout without a saved duration shows Exercises instead of Duration. Tests: `tests/t18.py`.
 - Motion (v26): `sheet()` still swaps the page at once; `navRun` animates on top using a "ghost" of the old page (only transform and opacity). Pages slide (mirrored in Arabic), tabs fade, pickers and menus come up from the bottom, Lift cards grow into the page. Menus drawn inside a page (`.xmn .smn .dmm .wsp .rpk .dlg`) are lifted into a bottom sheet by `popSync`. Animations start paused and play only after Safari has painted (`navGo`), otherwise Safari skips the motion. Never set inline styles on page elements while animating (use classes): Safari rewrites the `style` text and `h1[style*=...]` rules stop matching. Tests: `tests/t19.py`. Check real motion in the iOS Simulator, not only in Playwright.
 - Swipe back (v27): from the left edge (right edge in Arabic) the page follows the finger and letting go clicks the page's own Back/Close button (`BKW`, `bkBtn`). Off in Daily 10 questions, the intro, while a popup is open, and in a workout editor with unsaved changes. Tests: `tests/t20.py`.
@@ -76,18 +78,18 @@ It was called **Aqwa (أقوى)** until v28. The folder, the GitHub repo (`Overl
 - Build: `cd ios-app && npm run build` (runs `src/build.py`, then `npx cap sync ios`), then
   `cd ios/App && xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'id=<sim>' -derivedDataPath ../DerivedData -quiet build`.
   xcodebuild must run **outside the sandbox** (actool fails with "AssetCatalogSimulatorAgent" otherwise). Do not open the Xcode GUI: the Mac is a 2019 Intel MacBook Pro with 8 GB RAM. Use one simulator (iPhone 17 Pro, runtime iOS 26.3). If it stops redrawing, memory is full: shut it down and boot again.
-- Native files: `ios/App/App/AqwaLivePlugin.swift` (plugin `AqwaLive`: start/update/end/available, registered in `AqwaBridgeViewController`), `ios/App/Shared/AqwaWorkoutAttributes.swift` (shared by app and widget), `ios/App/AqwaLiveActivity/` (widget extension: Lock Screen + Dynamic Island, bundle id `app.orso.ios.LiveActivity`), `ios/App/App/rest_done.caf` (the rest chime as a notification sound). The pbxproj was edited by script; keep target and file lists in sync if you add files.
+- Native files: `ios/App/App/AqwaLivePlugin.swift` (plugin `AqwaLive`: start/update/end/available, registered in `AqwaBridgeViewController`), `ios/App/Shared/AqwaWorkoutAttributes.swift` (shared by app and widget), `ios/App/AqwaLiveActivity/` (widget extension: Lock Screen + Dynamic Island, bundle id `app.strenz.ios.LiveActivity`), `ios/App/App/rest_done.caf` (the rest chime as a notification sound). The pbxproj was edited by script; keep target and file lists in sync if you add files.
 - Web side (`src/app_v9.js`): `NAT()` is true only inside the app. `laState()` builds the Live Activity state, `laSync()` starts/updates/ends it, `lnSync()` schedules the "Rest over" local notification (id 7001, plays `rest_done.caf`, vibrates when locked; skipped when ORSO sound is off). In a browser all of this does nothing. The service worker is not registered inside the app.
 - Daily 10 reminder (iPhone app only, Adnan chose option A and text 1): `drPlan` schedules the next 7 evenings on the phone (ids 7100 to 7107, default 21:00, saved in `S.d10r`), only days not filled in; saving Daily 10 cancels tonight's. Setting in Me. iOS is asked for permission after a Daily 10 is saved. A tap that opens a fully closed app arrives before Capacitor listens, so `AppDelegate.launchTap` keeps it and `AqwaLive.launchTap()` hands it over. The website cannot do this without a push server. Tests: `tests/t23.py`.
 - Live Activity texts follow the app language; exercise and workout names stay as typed (wrapped with `bi()` so mixed Arabic/English reads right).
 - Known limit: after rest ends while locked, the countdown sits at 0:00 until iOS refreshes it; the notification announces "Go".
 - The iPhone app has its **own storage**, separate from the Safari PWA. Users move data with Backup → Restore.
 - Splash screen: `LaunchScreen.storyboard` centres a small logo (`Splash.imageset`, from `brand/icons/ios/splash-logo@*`) on the dark background. Do not use a full-screen 2732 px picture: iOS shows it as plain black.
-- Bundle id `app.orso.ios`, display name ORSO. Swift files, the widget target and the `AqwaLive` plugin keep their old internal names on purpose.
+- Bundle id `app.strenz.ios`, display name STRENZ. Swift files, the widget target and the `AqwaLive` plugin keep their old internal names on purpose.
 
 ## Later: TestFlight and the App Store
 
-- Apple Developer Program ($99/yr) in the publisher's name. Then App IDs for `app.orso.ios` and `app.orso.ios.LiveActivity` (same team), signing certificates and provisioning profiles (let Xcode Cloud / automatic signing manage them).
+- Apple Developer Program ($99/yr) in the publisher's name. Then App IDs for `app.strenz.ios` and `app.strenz.ios.LiveActivity` (same team), signing certificates and provisioning profiles (let Xcode Cloud / automatic signing manage them).
 - Adnan's iPhone runs iOS 27.2, newer than Xcode 26.3 supports, so real-device testing goes through **cloud builds + TestFlight**: Xcode Cloud (25 free hours a month with the membership) or GitHub Actions macOS runners.
 - **April 2027:** Apple will require apps to be built with the iOS 27 SDK (Xcode 27). Xcode 27 needs a macOS version that the 2019 Intel MacBook Pro may not run, so App Store builds must come from the cloud (or a newer Mac).
 - App Store Connect: app record, privacy policy URL, support URL, screenshots, age rating, export compliance (no encryption beyond HTTPS).
@@ -100,8 +102,8 @@ It was called **Aqwa (أقوى)** until v28. The folder, the GitHub repo (`Overl
 ## Open items for launch
 
 - **Remind Adnan:** he needs to decide the publisher name and the support/privacy contact email, then build the privacy policy and support pages.
-- Trademark check for "ORSO" with an Egyptian lawyer. No fitness app with this name was found, but Orso Activewear, Orso Team Sport and some US clothing marks exist, so clothing is the risky area.
-- Custom domain (orso.app, orso.com, getorso.com and orsofit.com are taken; orsoapp.com, trainorso.com and orsofitness.com looked free in December 2026). Moving domains loses localStorage, so users need backup → restore.
+- Trademark check for "STRENZ" with an Egyptian lawyer. No fitness app with this exact name was found, but Inomitec GmbH (Germany) holds active "Strenz" trademarks (Germany, UK, WIPO; classes 8, 9, 20, 35), so ask about Europe. "Strenza" is used by other fitness apps: avoid that spelling.
+- Custom domain (strenz.com is taken; strenz.app, strenz.fit, getstrenz.com and strenzapp.com looked free in December 2026; @strenz on Instagram is taken). Moving domains loses localStorage, so users need backup → restore.
 - iPhone wrapping is done in `ios-app/` (see above). Still needed: $99/yr Apple developer account, cloud builds + TestFlight. Google Play ($25) not started.
 - Apple Watch app: after the iPhone app works on a real phone.
 - Later: Arabic for the run share card and voice cues (the workout card is done).

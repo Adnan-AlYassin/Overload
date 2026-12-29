@@ -57,8 +57,8 @@ private struct Clock: View {
 private struct Logo: View {
     var height: CGFloat = 12
     var body: some View {
-        Image("OrsoLogo").resizable().scaledToFit().frame(height: height)
-            .accessibilityLabel("ORSO")
+        Image("StrenzLogo").resizable().scaledToFit().frame(height: height)
+            .accessibilityLabel("STRENZ")
     }
 }
 

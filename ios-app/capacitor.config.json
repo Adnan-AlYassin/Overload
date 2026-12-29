@@ -1,6 +1,6 @@
 {
-  "appId": "app.orso.ios",
-  "appName": "ORSO",
+  "appId": "app.strenz.ios",
+  "appName": "STRENZ",
   "webDir": "../src/site",
   "backgroundColor": "#0e0f12",
   "ios": {
