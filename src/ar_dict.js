@@ -167,3 +167,6 @@ Object.assign(AR_DICT,{
 'Load comes from your lifts and runs.':'الحمل بيتحسب من تمارينك وجريك.','Runs and walks':'الجري والمشي','Walk':'مشي','Lift':'حديد','In progress':'شغال دلوقتي','Outdoor walk':'مشي برّه','Outdoor run':'جري برّه'});
 AR_RX.unshift([/^(\d+ sets in 4 days · )(\d+) (?:runs or walks|run or walk) · (.+)$/,m=>{const a=T(m[1]+m[3]);return a.replace(' · ',' · '+(m[2]==='1'?'جرية أو مشية':m[2]+' جري أو مشي')+' · ')}]);
 AR_RX.unshift([/^about (\d+) h$/,m=>'حوالي '+m[1]+' ساعة'],[/^(\d+ sets in 4 days · .+ · )about (\d+) h to fresh$/,m=>{const a=T(m[1]+'fresh now'),i=a.lastIndexOf(' · ');return a.slice(0,i)+' · ترتاح بعد حوالي '+m[2]+' ساعة'}]);
+
+Object.assign(AR_DICT,{'PRIME':'برايم','START RUN':'ابدأ جري','Nearly fresh':'قربت ترتاح','START LIFT':'ابدأ حديد','CONTINUE LIFT':'كمّل حديد','CONTINUE RUN':'كمّل جري','Appearance':'شكل التطبيق','Same as phone':'زي الموبايل','Light':'فاتح','Dark':'غامق','Got it':'تمام','How this works':'بتتحسب إزاي','Edit last night':'عدّل نوم امبارح','You’re caught up':'مفيش نوم ناقص','Almost caught up':'قربت تعوّض','A few good nights will clear it':'كام ليلة حلوة وتعوّضه','Last 7 nights':'آخر 7 ليالي'});
+AR_RX.push([/^Average ([\d.]+)h$/,m=>'المتوسط '+m[1]+' س']);

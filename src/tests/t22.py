@@ -27,16 +27,16 @@ def run(p, lang):
     f = E("()=>[0,1,2,3,5].map(n=>{S.runs=[{id:1,d:ago(n),km:10,sec:3600}];const v=fat('Calves');S.runs=[];return v})"); ok(f == sorted(f, reverse=True) and f[0] > f[1] > f[3] and f[4] == 0, f'{k}: fades day by day {f}')
     E("()=>{S.runs=[{id:5,d:ago(1),km:5,sec:3600,indoor:true,inc:12,climb:600}];save();SH={k:'mu',m:'Glutes'};render()}"); pg.wait_for_timeout(300); t = pg.inner_text('#sh')
     ok(('مشي على ميل' if ar else 'Incline walk') in t, f'{k}: muscle page names the walk'); ok(('الجري والمشي' if ar else 'Runs and walks') in t, f'{k}: muscle page counts it')
-    E("SH={k:'body'};render()"); pg.wait_for_timeout(300); t = pg.inner_text('#sh'); ok(('جرية أو مشية' if ar else '1 run or walk') in t, f'{k}: Body page counts it'); ok(not ar or 'run or walk' not in t, f'{k}: no English left on Body page')
+    E("SH={k:'body'};render()"); pg.wait_for_timeout(300); t = pg.inner_text('#sh'); ok(E("document.querySelectorAll('.mli [data-mz]').length") == 10 and E("document.querySelector('.mli [data-mz]').dataset.mz") in ('Glutes', 'Calves', 'Hamstrings'), f'{k}: Muscles page lists all, sorest first'); ok(not ar or not any(w in t for w in ('Fresh', 'Worked', 'Sore', 'Glutes')), f'{k}: no English left on Muscles page')
     if ar:
-        E("S.runs=[{id:5,d:today,km:12,sec:4000}];SH={k:'body'};render()"); pg.wait_for_timeout(300); t = pg.inner_text('#sh'); ok('to fresh' not in t and 'sets in' not in t and 'ترتاح بعد حوالي' in t, 'ar: hours to fresh translated on Body page')
+        E("S.runs=[{id:5,d:today,km:12,sec:4000}];SH={k:'mu',m:'Calves'};render()"); pg.wait_for_timeout(300); t = pg.inner_text('#sh'); ok('fresh' not in t.lower() and 'about' not in t, 'ar: hours to fresh translated on the muscle page')
         E("SH={k:'mu',m:'Calves'};render()"); pg.wait_for_timeout(300); ok('about' not in pg.inner_text('#sh'), 'ar: hours translated on the muscle page')
     # ---- Prime without Body
     E(RESET); E("()=>{for(let i=0;i<10;i++)S.sleep.push({d:ago(i),h:7.5,deep:1.3,hrv:60,rhr:55});S.runs=[4,11,18,25].map((n,i)=>({id:i+1,d:ago(n),km:5,sec:1800}));save();render()}")
     x = E("pr()"); ok(x['bd'] is None and x['n'] == 2 and x['P'] == int(x['sc'] * .55 + x['ld'] * .45 + .5), f'{k}: Prime is Sleep 55 and Load 45 {x}')
-    ok(E("document.querySelectorAll('.sig2 span').length") == 2, f'{k}: two signals on Home'); ok(E("!document.querySelector('.hero2 .hn2')"), f'{k}: no missing-signal note with both')
-    E("S.runs=[];S.lifts=[];render()"); t = pg.inner_text('.hero2'); ok(('محسوب من 1 من 2' if ar else 'Based on 1 of 2') in t, f'{k}: counts 1 of 2 signals')
-    E("S.trk=1;render()"); ok(E("pr().bd") is not None and E("document.querySelectorAll('.sig2 span').length") == 3, f'{k}: Body comes back with a tracker'); ok('3' in pg.inner_text('.hero2 .hn2'), f'{k}: of 3 with a tracker')
+    ok(E("(pr().sc!==null&&pr().ld!==null&&pr().bd==null)"), f'{k}: two signals without a tracker'); ok(E("!document.querySelector('.prm .hn2')"), f'{k}: no missing-signal note with both')
+    E("S.runs=[];S.lifts=[];render()"); t = pg.inner_text('.prm'); ok(('محسوب من 1 من 2' if ar else 'Based on 1 of 2') in t, f'{k}: counts 1 of 2 signals')
+    E("S.trk=1;render()"); ok(E("pr().bd") is not None and E("SIGN()") == 3, f'{k}: Body comes back with a tracker'); ok('3' in pg.inner_text('.prm .hn2'), f'{k}: of 3 with a tracker')
     # ---- trained-today line
     E(RESET); L = lambda P: E("P=>pLine(P,S.ws)", P); base = [L(v) for v in (90, 75, 60, 40)]
     E("S.runs=[{id:1,d:today,km:1,sec:900,indoor:true}]"); ok(L(75) == base[1], f'{k}: a short stroll is not training')
