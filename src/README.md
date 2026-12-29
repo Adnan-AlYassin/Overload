@@ -10,7 +10,9 @@ They are **generated** from the files in this folder. Edit here, then build.
 | `app_v9.js` | All app logic and screens (template-literal HTML, one delegated click handler) |
 | `ar_dict.js` | Arabic translations: `AR_DICT` (exact strings) and `AR_RX` (patterns with numbers) |
 | `base.html` | Original page shell the build injects into |
-| `extra.css`, `theme_a.css`, `v5.css`, `v7.css`, `v9.css` | Styles, appended in that order (`v9.css` is the newest) |
+| `extra.css`, `theme_a.css`, `v5.css`, `v7.css`, `v9.css` | Styles, appended in that order |
+| `light.css` | Light (ivory) mode and the v31 screens. Appended last |
+| `light.py` | Used by the build: gives every fixed colour in the styles a light twin |
 | `img/` | Body map layers: `b-*` male, `bf-*` female |
 | `ver.txt` | Cache version. Bump it on every release so phones pick up the update |
 | `build.py` | Builds everything into `src/site/` |

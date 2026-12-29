@@ -13,7 +13,8 @@ It was called **Aqwa (أقوى)** until v28 and **ORSO** in v28 and v29. The fol
 - Welcome screen (v30): contour lines (`WLT`) and a red diagonal stripe behind the logo and barbell (`welBg`). Adnan loves this background.
 - **Never** draw a mascot or animal. Never type the logo in a font.
 - Colours: Night `#0e0f12`, Card `#17191e`, Raised `#22252c`, Line `#323640`, Chalk `#f3f4f6`, Steel `#8a909c`, STRENZ Red `#e5383b`. Plate colours are for data only.
-- Approved next (not built yet): ivory light mode (colours only, dark mode unchanged) and new Home, Muscles and Sleep layouts. The lift screen, the Daily 10 tile and the bottom bar must stay exactly as they are. Mockups: `~/Downloads/STRENZ/7 Final`.
+- Light mode (v31): ivory, **colours only**, on every screen. Ivory `#f4efe6`, Card `#fffcf6`, Raised `#f0e9dc`, Line `#e6dfd2`, Ink `#17191e`. START RUN and other run buttons are near-black in light, blue in dark. It follows the phone (`S.thm` empty or `auto`), or Light / Dark chosen in Me > Appearance. Approved mockups: `~/Downloads/STRENZ/7 Final`.
+- The lift screen, the Sleep and Daily 10 tiles and the bottom bar (Home | big red TRAIN | Me) must keep their layout exactly. Adnan rejected a big-circle lift screen, a changed Daily 10 card and a four-tab bar.
 - Taglines (Adnan has not picked one yet): "Quietly strong." / "قوي من غير دوشة.", "Strength, every day." / "كل يوم أقوى.", "Built heavy." / "اتبني على التقيل."
 - "وترجع أقوى" in `ar_dict.js` means "come back stronger". It is not the old name. Leave it.
 - Backups made as Overload, Aqwa or ORSO must always restore (`app` is `overload`, `aqwa`, `orso` or `strenz`). Tests: `tests/t21.py`.
@@ -39,7 +40,8 @@ It was called **Aqwa (أقوى)** until v28 and **ORSO** in v28 and v29. The fol
   - one delegated click handler reads `data-a` / `data-*` attributes
   - state is the object `S`, saved to localStorage key `pr1` with `save()`
 - Arabic: a MutationObserver translates text nodes through `AR_DICT` (exact strings) and `AR_RX` (regex for strings with numbers) in `src/ar_dict.js`. Every new English string needs an entry. Use `translate="no"` to skip a node.
-- Styles: `src/v9.css` is the newest file. Add new CSS there.
+- Styles: `src/light.css` is the newest file (v31 screens and light mode); `src/v9.css` is before it.
+- Light mode colours: `src/light.py` runs in the build. It swaps every fixed colour in the older CSS files for a named one with a dark and a light value, so dark stays exactly as written. A new fixed colour needs an entry in its table `M` (or use `var(--ink)` and friends). In `app_v9.js` use `LTM()` for light, and `CC()` for canvas colours. `tests/t24.py` measures the contrast of all words on 34 screens in light.
 - **Every release: bump `src/ver.txt`** (the service worker cache name), so phones pick up the update. Tell Adnan to close the app fully and reopen it (twice if needed).
 
 ## iPhone Safari lessons (learned the hard way)
@@ -50,7 +52,8 @@ It was called **Aqwa (أقوى)** until v28 and **ORSO** in v28 and v29. The fol
 
 ## Product decisions already made
 
-- Home: Prime at the top, then a 2×2 grid of square tiles (Sleep | Daily 10 streak, START LIFT | START RUN, Training history | Insights), then the Muscles body map.
+- Home (v31): date, Prime score inside the barbell with one line under it (no card, no Sleep/Load numbers: those are in Insights), square tiles Sleep | Daily 10, wide START LIFT and START RUN buttons (`wideBtn`), square tiles Training history | Insights, then the Muscles body map.
+- Muscles page (v31, `bodyPage`): big body map, Fresh to Sore scale, all muscles sorest first (tap one for details), then Sets per muscle this week. Sleep page (v31, `slpHtml`): purple ring, Sleep debt, last 7 nights, consistency, goal. Both use `pgHead` (back, name, info).
 - Tab bar: Home | big raised red TRAIN | Me.
 - Daily 10 (Arabic "عشر ثواني", formerly Journal): exactly 10 questions, one per screen. 8 yes/no habits (smart order by sleep effect), then Energy and Stress sliders (Stress always last). Tags stay in `S.jr[d]`, sliders in `S.jm[d]`. The old "Stressful day" tag is no longer asked but is kept in old data and comparisons. Only today and yesterday can be filled in.
 - Treadmill runs store average incline (`inc`) and height climbed (`climb`, m). 100 m climbed counts like 1 extra km in Prime's load. Under 6.5 km/h average it is labelled Indoor walk (Incline walk at 3%+).

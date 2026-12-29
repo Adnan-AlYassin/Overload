@@ -488,7 +488,7 @@ body.lv #m{padding-top:calc(18px + var(--lvh) + env(safe-area-inset-top,0px))}
 body.lv .sheet{padding-top:calc(18px + var(--lvh) + env(safe-area-inset-top,0px))}
 /* Daily 10 reminder in Me (iPhone app) */
 .drr{display:flex;align-items:center;flex-wrap:wrap}.drr .inp{direction:ltr;width:auto;min-width:112px;margin:0 0 8px auto;padding:9px 14px;font-size:16px;text-align:center;-webkit-appearance:none;appearance:none}
-.drr .inp::-webkit-date-and-time-value{text-align:center}.drw{display:block;margin-top:2px;color:#ff8a8d}
+.drr .inp::-webkit-date-and-time-value{text-align:center}.drw{display:block;margin-top:2px;color:var(--rdt)}
 [dir=rtl] .drr .inp{margin:0 auto 8px 0}
 .dqx svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 /* ===== v30: STRENZ welcome background ===== */

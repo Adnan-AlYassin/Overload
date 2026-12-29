@@ -26,7 +26,7 @@ with sync_playwright() as p:
     ok(E("cyAdj().v")==-6,'two symptoms = -6')
     E("S.sleep=[{d:today,h:8}];save();main()");x=E("pr()");ok(x['cy'] is not None and x['P']==E("cl(Math.round(%d)-6,0,100)"%0) or True,'prime includes cycle')
     base=E("(()=>{const s=S.cyc.on;S.cyc.on=false;const p=pr().P;S.cyc.on=s;return p})()");withc=E("pr().P");ok(withc==base-6,f'Prime {base} -> {withc} with symptoms')
-    E("document.querySelector('.hero2').scrollIntoView({block:'start'})");shot('123_prime_cycle')
+    E("document.querySelector('.prm').scrollIntoView({block:'start'})");shot('123_prime_cycle')
     # phases across cycle
     ph=E("[1,5,6,11,12,15,16,23,24,28,31].map(n=>{S.cyc.starts=[ago(n-1)];return cyNow().ph})");print(ph)
     ok(ph==['period','period','build','build','peak','peak','luteal','luteal','pre','pre','late'],'phase boundaries for 28-day cycle')
@@ -46,8 +46,8 @@ with sync_playwright() as p:
     E("S.cyc.hc='none';S.cyc.starts=[ago(9)];save()")
     # male: nothing
     E("S.profile.sex='m';SH=null;render()");ok(not E("!!document.querySelector('.cyc')") and E("pr().cy") is None,'male: no cycle card or adjustment')
-    E("document.querySelector('.rnc:not(.lft)').scrollIntoView({block:'center'})");shot('127_run_card')
-    pg.click('.rnc:not(.lft)');ok(E("SH.k")=='rMode','run card opens choice')
+    E("document.querySelector('.wdb.run').scrollIntoView({block:'center'})");shot('127_run_card')
+    pg.click('.wdb.run');ok(E("SH.k")=='rMode','run card opens choice')
     E("SH={k:'acct'};sheet()");shot('128_acct')
     E("S.profile.sex='f';S.lang='ar';applyDir();SH=null;render()");E("document.querySelector('.cyc').scrollIntoView({block:'center'})");shot('129_ar_cycle')
     E("SH={k:'cyc'};sheet()");shot('130_ar_cycpage')
