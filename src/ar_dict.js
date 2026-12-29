@@ -167,3 +167,5 @@ Object.assign(AR_DICT,{
 'Load comes from your lifts and runs.':'الحمل بيتحسب من تمارينك وجريك.','Runs and walks':'الجري والمشي','Walk':'مشي','Lift':'حديد','In progress':'شغال دلوقتي','Outdoor walk':'مشي برّه','Outdoor run':'جري برّه'});
 AR_RX.unshift([/^(\d+ sets in 4 days · )(\d+) (?:runs or walks|run or walk) · (.+)$/,m=>{const a=T(m[1]+m[3]);return a.replace(' · ',' · '+(m[2]==='1'?'جرية أو مشية':m[2]+' جري أو مشي')+' · ')}]);
 AR_RX.unshift([/^about (\d+) h$/,m=>'حوالي '+m[1]+' ساعة'],[/^(\d+ sets in 4 days · .+ · )about (\d+) h to fresh$/,m=>{const a=T(m[1]+'fresh now'),i=a.lastIndexOf(' · ');return a.slice(0,i)+' · ترتاح بعد حوالي '+m[2]+' ساعة'}]);
+/* Daily 10 reminder (iPhone app) */
+Object.assign(AR_DICT,{'Daily 10 reminder':'تذكير عشر ثواني','Every day, only if you haven’t filled it in yet.':'كل يوم، بس لو لسه ماعملتهاش.','Reminder time':'وقت التذكير','10 quick questions. 10 seconds, that’s it.':'10 أسئلة عالسريع. 10 ثواني وخلاص.','Notifications are off for ORSO. Turn them on in iPhone Settings › Apps › ORSO › Notifications.':'الإشعارات مقفولة لأورسو. افتحها من إعدادات الآيفون › التطبيقات › ORSO › الإشعارات.'});

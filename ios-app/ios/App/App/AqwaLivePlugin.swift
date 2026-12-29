@@ -12,8 +12,18 @@ public class AqwaLivePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "start", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "end", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "launchTap", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "available", returnType: CAPPluginReturnPromise)
     ]
+
+    /// The reminder that opened the app, once.
+    @objc func launchTap(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let id = Int(AppDelegate.launchTap ?? "") ?? 0
+            AppDelegate.launchTap = nil
+            call.resolve(["id": id])
+        }
+    }
 
     @objc func available(_ call: CAPPluginCall) {
         if #available(iOS 16.2, *) {
